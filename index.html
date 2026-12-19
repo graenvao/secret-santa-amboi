@@ -132,11 +132,25 @@ label.f{display:block;font-weight:800;margin:0 0 8px;letter-spacing:.04em}
 .score-row button.del{color:var(--red);font-size:17px}
 .score-empty{padding:16px 2px;color:var(--sage);font-weight:600}
 
-/* booth */
-.booth-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.65fr);gap:clamp(20px,4vw,52px);align-items:start}
+/* booth: dedicated page, reel flow */
+#boothPage{position:relative;z-index:2;padding:clamp(14px,3vw,34px) clamp(14px,4vw,44px) 70px;min-height:calc(100vh - 70px)}
+.booth-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--gold);padding-bottom:14px;margin-bottom:clamp(18px,4vw,40px)}
+.back-link{font-weight:800;letter-spacing:.06em;text-decoration:none;color:var(--ink);border:2px solid var(--sage);padding:10px 16px;display:inline-flex;align-items:center;min-height:44px}
+.back-link:hover{background:var(--red);border-color:var(--red)}
+.booth-top .where{font-family:VT323,monospace;color:var(--gold);font-size:24px;letter-spacing:.08em}
+#boothIntro{text-align:center;max-width:780px;margin:0 auto;padding:clamp(6px,2vw,24px) 0 20px}
+#boothTree{width:min(320px,68vw);height:auto;image-rendering:pixelated}
+.booth-title{margin:6px 0 4px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+  font-size:clamp(58px,11vw,118px);line-height:.92}
+.booth-title em{color:var(--red)}
+.booth-intro-text{color:var(--sage);font-size:clamp(18px,2.6vw,24px);font-weight:600;line-height:1.45;max-width:33em;margin:18px auto 34px}
+.booth-intro-text b{color:var(--ink)}
+.booth-start-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;align-items:center}
+.booth-main-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.75fr);gap:clamp(20px,4vw,52px);align-items:start;max-width:1280px;margin:0 auto}
 .stage{position:relative;background:var(--black);border:3px solid var(--gold);aspect-ratio:7/5;overflow:hidden}
 .stage video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
 .stage-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+.stage-msg{font-family:VT323,monospace;font-size:clamp(26px,4vw,40px);max-width:100%;overflow-wrap:anywhere;color:var(--gold);letter-spacing:.04em}
 #poseBar{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:var(--ink);padding:14px 18px;
   font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(24px,3.4vw,36px);font-weight:600;line-height:1.1}
 #countOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
@@ -145,20 +159,45 @@ label.f{display:block;font-weight:800;margin:0 0 8px;letter-spacing:.04em}
 .shot-dots span{width:40px;height:40px;border:2px solid var(--sage);display:grid;place-items:center;font-family:VT323,monospace;font-size:24px}
 .shot-dots span.done{background:var(--gold);color:var(--black);border-color:var(--gold)}
 .shot-dots span.now{background:var(--red);color:var(--ink);border-color:var(--red)}
-.frame-row{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 20px}
-.frame-swatch{width:60px;height:84px;border:2px solid var(--sage);padding:6px;display:flex;flex-direction:column;gap:4px;background:transparent}
-.frame-swatch i{display:block;flex:1;background:rgba(143,169,152,.4)}
-.frame-swatch.on{border-color:var(--gold);box-shadow:4px 4px 0 var(--red)}
-.frame-name{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:28px}
-.strip-col{display:flex;flex-direction:column;align-items:center;gap:18px}
-#stripCanvas{width:min(260px,66vw);height:auto;border:3px solid var(--ink);background:#F5F2EB}
+.booth-controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.take-btn{flex:1 1 260px;flex-direction:column;gap:2px;padding:22px 30px;font-size:clamp(24px,3.4vw,34px);letter-spacing:.02em}
+.take-btn small{display:block;font-size:14px;font-weight:700;letter-spacing:.14em;opacity:.85}
 .cam-error{border:2px solid var(--red);background:var(--black);padding:18px;margin-top:18px;font-weight:600;line-height:1.5}
 .cam-error .btn-row{margin-top:14px}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.sticker-row{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
-.cam-first{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 28px}
-.cam-hero{flex:2 1 300px;padding:24px 30px;font-size:clamp(24px,4vw,36px);letter-spacing:.03em}
-.cam-hero2{flex:1 1 180px;padding:24px 26px;font-size:clamp(18px,3vw,24px)}
+.strip-col{display:flex;flex-direction:column;align-items:center;gap:16px}
+.slot-head{width:min(320px,84vw);background:var(--black);border:3px solid var(--gold);padding:16px 18px 20px;text-align:center}
+.slot-label{font-family:VT323,monospace;font-size:30px;color:var(--gold);letter-spacing:.06em;margin-bottom:12px}
+.slot-slit{height:16px;background:#000;border:2px solid var(--sage);box-shadow:inset 0 4px 0 rgba(0,0,0,.9)}
+.strip-viewport{width:min(300px,80vw)}
+.strip-viewport.dropping{overflow:hidden;border-left:2px solid var(--gold);border-right:2px solid var(--gold);padding:0 6px;
+  animation:sway 2.4s ease-in-out}
+@keyframes sway{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-.7deg)}65%{transform:rotate(.5deg)}}
+#stripCanvas{width:100%;height:auto;display:block;border:3px solid var(--ink);background:#F5F2EB}
+#stripCanvas.drop-anim{transition:transform 2.4s cubic-bezier(.25,.8,.35,1)}
+.results-head{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+  font-size:clamp(52px,7vw,84px);line-height:.95;text-align:center;margin:0}
+.results-head em{color:var(--red)}
+.designs{width:100%;border-top:2px solid var(--gold);padding-top:18px;display:grid;gap:18px}
+.designs h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:40px;line-height:1}
+.design-group .kicker{display:block;margin-bottom:9px}
+.chip .sw{display:inline-block;width:16px;height:16px;border:2px solid var(--ink);vertical-align:-3px;margin-right:8px}
+.designs input[type=text]{min-height:50px;font-size:17px}
+.photo-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.photo-act{border:1px solid var(--sage);padding:10px 6px;text-align:center;display:grid;gap:8px}
+.photo-act .n{font-family:VT323,monospace;font-size:26px;color:var(--gold);line-height:1}
+.photo-act button{background:transparent;color:var(--ink);border:1px solid var(--sage);font-weight:800;min-height:42px;padding:6px 4px;font-size:13px}
+.photo-act button:hover{border-color:var(--gold);color:var(--gold)}
+.booth-entry{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.booth-entry .btn{flex:1 1 300px;padding:26px 30px;font-size:clamp(24px,4vw,36px)}
+@media (max-width:860px){
+  .booth-main-grid{grid-template-columns:1fr}
+  .strip-col{order:2}
+}
+@media (prefers-reduced-motion:reduce){
+  .strip-viewport.dropping{animation:none}
+  #stripCanvas.drop-anim{transition:none}
+}
 
 /* number */
 .num-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.35fr);gap:clamp(20px,4vw,52px);align-items:start}
@@ -297,7 +336,7 @@ footer .huge em{color:var(--red)}
   </div>
 
   <nav class="menu" aria-label="Sections">
-    <a href="#booth"><span class="num">01</span><span class="name">Photobooth</span><span class="tag">4 shots</span></a>
+    <a href="#/photobooth"><span class="num">01</span><span class="name">Photobooth</span><span class="tag">4 shots →</span></a>
     <a href="#number"><span class="num">02</span><span class="name">Guess The Number</span><span class="tag">1–100</span></a>
     <a href="#ranking"><span class="num">03</span><span class="name">Blind Ranking</span><span class="tag">1–5, blind</span></a>
     <a href="#pass"><span class="num">04</span><span class="name">Pass The Phone</span><span class="tag">timer</span></a>
@@ -317,53 +356,12 @@ footer .huge em{color:var(--red)}
     <div id="scoreList"></div>
   </section>
 
-  <section class="game alt" id="booth">
+  <section class="game alt" id="booth-entry">
     <div class="sec-head"><span class="num">01</span><h2>Photobooth</h2></div>
-    <p class="how" data-en="<b>4 shots</b> · PNG" data-id="<b>4 jepretan</b> · PNG"><b>4 jepretan</b> · PNG</p>
-    <div class="cam-first">
-      <button class="btn red cam-hero" id="camBtnTop" type="button" data-en="▶ TRY CAMERA" data-id="▶ COBA KAMERA">▶ COBA KAMERA</button>
-      <button class="btn gold cam-hero2" id="uploadBtnTop" type="button" data-en="Upload photos" data-id="Upload foto">Upload foto</button>
-    </div>
-    <div class="booth-grid">
-      <div>
-        <div class="stage" id="stage">
-          <video id="cam" autoplay playsinline muted class="hidden"></video>
-          <div class="stage-empty" id="stageEmpty">
-            <button class="btn red big" id="camBtn" type="button" data-en="▶ Try camera" data-id="▶ Coba kamera">▶ Coba kamera</button>
-          </div>
-          <div id="poseBar" class="hidden"></div>
-          <div id="countOverlay" class="hidden"></div>
-        </div>
-        <div class="shot-dots" id="shotDots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
-        <div class="btn-row">
-          <button class="btn red" id="shootBtn" type="button" disabled data-en="Start 4 shots" data-id="Mulai 4 jepretan">Mulai 4 jepretan</button>
-          <button class="btn ghost" id="uploadBtn" type="button" data-en="Upload photos" data-id="Upload foto">Upload foto</button>
-          <input type="file" id="uploadInput" accept="image/*" multiple hidden>
-          <button class="btn ghost small hidden" id="camOffBtn" type="button" data-en="Camera off" data-id="Matikan">Matikan</button>
-        </div>
-        <div class="cam-error hidden" id="camError" role="alert">
-          <div id="camErrorText"></div>
-          <div class="btn-row">
-            <button class="btn red" id="camRetry" type="button" data-en="↻ Retry" data-id="↻ Coba lagi">↻ Coba lagi</button>
-            <button class="btn gold" id="uploadBtnErr" type="button" data-en="Upload photos" data-id="Upload foto">Upload foto</button>
-          </div>
-        </div>
-      </div>
-      <div class="strip-col">
-        <div>
-          <div class="frame-name" id="frameName"></div>
-          <div class="frame-row" id="frameRow" role="group" aria-label="Frame"></div>
-        </div>
-        <canvas id="stripCanvas" width="640" height="1980" aria-label="Photo strip"></canvas>
-        <div class="sticker-row" id="stickerRow">
-          <button class="chip on" type="button" data-sticker="star">★</button>
-          <button class="chip on" type="button" data-sticker="tree">▲</button>
-          <button class="chip" type="button" data-sticker="snow">✳</button>
-          <button class="chip" type="button" data-sticker="gift">■</button>
-        </div>
-        <button class="btn gold" id="downloadBtn" type="button" disabled>Download PNG</button>
-        <button class="btn ghost small hidden" id="retakeBtn" type="button" data-en="Retake" data-id="Ulang">Ulang</button>
-      </div>
+    <p class="how" data-en="Four photographs, one strip. <b>Its own page.</b>" data-id="Empat foto, satu strip. <b>Halaman sendiri.</b>">Empat foto, satu strip. <b>Halaman sendiri.</b></p>
+    <div class="booth-entry">
+      <a class="btn red" href="#/photobooth" data-en="Open the booth →" data-id="Buka booth →">Buka booth →</a>
+      <a class="btn gold" href="#/photobooth" data-en="Start the booth" data-id="Mulai booth">Mulai booth</a>
     </div>
   </section>
 
@@ -514,10 +512,109 @@ footer .huge em{color:var(--red)}
     <p class="huge">Merry <em>Amboi</em><br>Christmas.</p>
     <div class="btn-row">
       <a class="btn gold" href="https://krillion.io" target="_blank" rel="noopener">Krillion ↗</a>
-      <a class="btn ghost" href="#booth">Photobooth</a>
+      <a class="btn ghost" href="#/photobooth">Photobooth</a>
     </div>
   </footer>
 </main>
+
+<div id="boothPage" class="hidden">
+  <div class="booth-top">
+    <a class="back-link" href="#top" data-en="← Back to the party" data-id="← Balik ke party">← Balik ke party</a>
+    <span class="where">holiday photobooth</span>
+    <span class="spacer"></span>
+    <span class="date" style="color:var(--sage);font-weight:600">25.12.2026</span>
+  </div>
+
+  <div id="boothIntro">
+    <canvas id="boothTree" width="330" height="430" role="img" aria-label="Christmas tree"></canvas>
+    <h2 class="booth-title">holiday <em>photobooth</em></h2>
+    <p class="booth-intro-text" data-en="Four photographs, one strip. The booth takes four photos, then the strip drops out of the bottom. <b>Download, share, print, repeat!</b>" data-id="Empat foto, satu strip. Booth-nya ngambil empat foto, terus strip-nya jatuh keluar dari bawah. <b>Download, share, print, repeat!</b>">Empat foto, satu strip. Booth-nya ngambil empat foto, terus strip-nya jatuh keluar dari bawah. <b>Download, share, print, repeat!</b></p>
+    <div class="booth-start-row">
+      <button class="btn red big" id="startBoothBtn" type="button" data-en="Start the booth" data-id="Mulai booth">Mulai booth</button>
+      <button class="btn ghost" id="uploadBtnIntro" type="button" data-en="Upload photos instead" data-id="Upload foto aja">Upload foto aja</button>
+    </div>
+  </div>
+
+  <div id="boothMain" class="hidden">
+    <div class="booth-main-grid">
+      <div>
+        <div class="stage" id="stage">
+          <video id="cam" autoplay playsinline muted class="hidden"></video>
+          <div class="stage-empty" id="stageEmpty">
+            <div class="stage-msg" id="stageMsg">waiting for camera...</div>
+            <button class="btn red big hidden" id="camBtn" type="button" data-en="▶ Try camera" data-id="▶ Coba kamera">▶ Coba kamera</button>
+          </div>
+          <div id="poseBar" class="hidden"></div>
+          <div id="countOverlay" class="hidden"></div>
+        </div>
+        <div class="shot-dots" id="shotDots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        <div class="booth-controls">
+          <button class="btn red take-btn" id="takeBtn" type="button" disabled>Take four<small>take 4 photos · space</small></button>
+          <button class="btn ghost" id="stopBtn" type="button">Stop</button>
+          <button class="btn ghost" id="uploadBtn" type="button" data-en="Upload photos" data-id="Upload foto">Upload foto</button>
+          <input type="file" id="uploadInput" accept="image/*" multiple hidden>
+          <input type="file" id="singleInput" accept="image/*" hidden>
+        </div>
+        <div class="cam-error hidden" id="camError" role="alert">
+          <div id="camErrorText"></div>
+          <div class="btn-row">
+            <button class="btn red" id="camRetry" type="button" data-en="↻ Retry" data-id="↻ Coba lagi">↻ Coba lagi</button>
+            <button class="btn gold" id="uploadBtnErr" type="button" data-en="Upload photos" data-id="Upload foto">Upload foto</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-col">
+        <h2 class="results-head hidden" id="resultsHead">results<em>!!</em></h2>
+        <div class="slot-head hidden" id="slotHead">
+          <div class="slot-label" id="slotLabel">developing...</div>
+          <div class="slot-slit" aria-hidden="true"></div>
+        </div>
+        <div class="strip-viewport" id="stripViewport">
+          <canvas id="stripCanvas" width="800" height="2400" aria-label="Photo strip"></canvas>
+        </div>
+
+        <div class="designs hidden" id="designsPanel">
+          <h3>add designs</h3>
+          <div class="design-group">
+            <span class="kicker" data-en="FRAME" data-id="FRAME">FRAME</span>
+            <div class="chip-row" id="frameRow" role="group" aria-label="Frame"></div>
+          </div>
+          <div class="design-group">
+            <span class="kicker" data-en="PAPER" data-id="KERTAS">KERTAS</span>
+            <div class="chip-row" id="paperRow" role="group" aria-label="Paper"></div>
+          </div>
+          <div class="design-group">
+            <span class="kicker">FILIGREE</span>
+            <div class="chip-row" id="filigreeRow" role="group" aria-label="Filigree"></div>
+          </div>
+          <div class="design-group">
+            <span class="kicker">FILTER</span>
+            <div class="chip-row" id="filterRow" role="group" aria-label="Filter"></div>
+          </div>
+          <div class="design-group">
+            <label class="kicker" for="captionInput" data-en="CAPTION" data-id="TULISAN">TULISAN</label>
+            <input type="text" id="captionInput" maxlength="42" autocomplete="off" value="Secret Santa Amboi">
+          </div>
+          <div class="design-group">
+            <label class="kicker" for="dateInput" data-en="DATE" data-id="TANGGAL">TANGGAL</label>
+            <input type="text" id="dateInput" maxlength="24" autocomplete="off" value="25.12.2026">
+          </div>
+          <div class="design-group">
+            <span class="kicker" data-en="RETAKE ONE · SAVE ONE" data-id="ULANG SATU · SIMPAN SATU">ULANG SATU · SIMPAN SATU</span>
+            <div class="photo-actions" id="photoActions"></div>
+          </div>
+          <button class="btn gold big" id="downloadBtn" type="button" disabled>Download PNG</button>
+          <div class="btn-row" style="justify-content:center">
+            <button class="btn ghost" id="downloadAllBtn" type="button" data-en="Download 4 photos" data-id="Download 4 foto">Download 4 foto</button>
+            <button class="btn ghost" id="retakeAllBtn" type="button" data-en="Retake all" data-id="Ulang semua">Ulang semua</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <script>
 "use strict";
@@ -805,29 +902,32 @@ var snowOn=true;
     '<path d="M60 104 L46 92 L52 116 Z M60 104 L74 92 L68 116 Z" fill="#c1271f"/><circle cx="60" cy="103" r="5" fill="#8f1a14"/></svg>';
 })();
 
-/* pixel tree: the one hero image */
-(function tree(){
-  var cv=$("tree"),ctx=cv.getContext("2d"),blink=0;
-  var CELL=11,COLS=30,ROWS=39;
-  cv.width=COLS*CELL;cv.height=ROWS*CELL;
-  var orns=[];
+/* pixel tree: hero + photobooth intro, twinkling ornaments */
+(function trees(){
+  var blink=0,trees=[];
   function halfWidth(row){
     if(row<4)return 0;
     var t=(row-4)/27;
     return Math.floor(1.5+t*12.5+((row%6===5)?-1.6:0));
   }
-  for(var i=0;i<42;i++){
-    var row=6+Math.floor(Math.random()*25),hw=halfWidth(row);
-    if(hw<2)continue;
-    orns.push({c:15+Math.round((Math.random()*2-1)*(hw-1)),r:row,
-      col:pick(["#9E2A2B","#C5A059","#F5F2EB"]),p:i%3});
+  function makeTree(cv){
+    if(!cv)return null;
+    var CELL=11,COLS=30,ROWS=39;
+    cv.width=COLS*CELL;cv.height=ROWS*CELL;
+    var orns=[];
+    for(var i=0;i<42;i++){
+      var row=6+Math.floor(Math.random()*25),hw=halfWidth(row);
+      if(hw<2)continue;
+      orns.push({c:15+Math.round((Math.random()*2-1)*(hw-1)),r:row,
+        col:pick(["#9E2A2B","#C5A059","#F5F2EB"]),p:i%3});
+    }
+    return {cv:cv,ctx:cv.getContext("2d"),CELL:CELL,COLS:COLS,orns:orns};
   }
-  function px(c,r,color){ctx.fillStyle=color;ctx.fillRect(c*CELL,r*CELL,CELL,CELL);}
-  function draw(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    /* pixel star */
+  function draw(t){
+    var ctx=t.ctx,CELL=t.CELL;
+    function px(c,r,color){ctx.fillStyle=color;ctx.fillRect(c*CELL,r*CELL,CELL,CELL);}
+    ctx.clearRect(0,0,t.cv.width,t.cv.height);
     [[15,0],[14,1],[15,1],[16,1],[13,2],[14,2],[15,2],[16,2],[17,2],[14,3],[16,3]].forEach(function(s){px(s[0],s[1],"#C5A059");});
-    /* foliage: jagged pixel tiers */
     for(var row=4;row<=30;row++){
       var hw=halfWidth(row);
       for(var c=15-hw;c<=15+hw;c++){
@@ -836,7 +936,6 @@ var snowOn=true;
         px(c,row,edge?"#1C4A2C":shade);
       }
     }
-    /* gold garland diagonals */
     for(var g=0;g<3;g++){
       var r0=10+g*7;
       for(var k=0;k<9;k++){
@@ -844,12 +943,11 @@ var snowOn=true;
         if(cc<15+halfWidth(rr))px(cc,rr,"#C5A059");
       }
     }
-    orns.forEach(function(o){
+    t.orns.forEach(function(o){
       ctx.globalAlpha=((blink+o.p)%3===0)?0.3:1;
       px(o.c,o.r,o.col);
     });
     ctx.globalAlpha=1;
-    /* trunk + gifts */
     px(14,31,"#5d3d1e");px(15,31,"#5d3d1e");px(14,32,"#5d3d1e");px(15,32,"#5d3d1e");
     for(var a=0;a<4;a++)for(var b=0;b<3;b++)px(4+a,33+b,"#9E2A2B");
     for(var b2=0;b2<3;b2++)px(5,33+b2,"#C5A059");
@@ -858,12 +956,13 @@ var snowOn=true;
     for(var b4=0;b4<3;b4++)px(23,33+b4,"#9E2A2B");
     for(var a4=0;a4<3;a4++)for(var b5=0;b5<2;b5++)px(11+a4,34+b5,"#F5F2EB");
     for(var a5=0;a5<2;a5++)px(12,34+a5,"#9E2A2B");
-    /* snow ground */
-    for(var x=1;x<COLS-1;x+=2)px(x,37,"#F5F2EB");
-    for(var x2=2;x2<COLS-1;x2+=3)px(x2,38,"#8FA998");
+    for(var x=1;x<t.COLS-1;x+=2)px(x,37,"#F5F2EB");
+    for(var x2=2;x2<t.COLS-1;x2+=3)px(x2,38,"#8FA998");
   }
-  draw();
-  if(!reducedMotion)setInterval(function(){blink++;draw();},900);
+  [$("tree"),$("boothTree")].forEach(function(cv){
+    var t=makeTree(cv);if(t){trees.push(t);draw(t);}
+  });
+  if(!reducedMotion)setInterval(function(){blink++;trees.forEach(draw);},900);
 })();
 
 /* language */
@@ -915,7 +1014,9 @@ $("scoreList").addEventListener("click",function(e){
 
 <script>
 "use strict";
-/* photobooth */
+/* photobooth: dedicated page (#/photobooth), reel flow
+   intro tree -> waiting for camera... -> Take four -> developing...
+   -> strip drops out of the slot -> results!! + add designs */
 var POSES=[
  {en:"Dalian freeze. Teeth chattering.",id:"Beku Dalian. Gigi gemeretuk."},
  {en:"Mala spice just hit.",id:"Pedas mala baru nendang."},
@@ -931,175 +1032,291 @@ var POSES=[
  {en:"Group hug. Maximum squeeze.",id:"Peluk grup. Remas maksimal."}
 ];
 var FRAMES=[
- {id:"cream",name:{en:"Cream",id:"Krim"},bg:"#f3ead8",ink:"#14251b",accent:"#c1271f",sub:"#5c6b5e"},
- {id:"red",name:{en:"Santa Red",id:"Merah"},bg:"#a81f1c",ink:"#fff7e8",accent:"#d9a441",sub:"#ffd9a8"},
- {id:"green",name:{en:"Pine",id:"Pinus"},bg:"#0d2a1a",ink:"#f3ead8",accent:"#d9a441",sub:"#9fc7ae"},
- {id:"midnight",name:{en:"Midnight",id:"Malam"},bg:"#101418",ink:"#f3ead8",accent:"#c1271f",sub:"#9aa5ad"}
+ {id:"candy",name:{en:"Candy cane",id:"Candy cane"},bg:"#f9d7e3",ink:"#5b1830",accent:"#c21847",sub:"#9c4a68",border:"candy"},
+ {id:"purple",name:{en:"Purple winter",id:"Ungu winter"},bg:"#2c1a52",ink:"#f2eaff",accent:"#c9a7ff",sub:"#b7a3e0",border:"snow"},
+ {id:"pine",name:{en:"Pine / gold",id:"Pinus / gold"},bg:"#0d2a1a",ink:"#f3ead8",accent:"#d9a441",sub:"#9fc7ae",border:"checker"},
+ {id:"ecru",name:{en:"Ecru minimal",id:"Ecru minimal"},bg:"#f3ead8",ink:"#14251b",accent:"#c1271f",sub:"#5c6b5e",border:"thin"},
+ {id:"crimson",name:{en:"Crimson",id:"Crimson"},bg:"#a81f1c",ink:"#fff7e8",accent:"#d9a441",sub:"#ffd9a8",border:"checker"},
+ {id:"midnight",name:{en:"Midnight",id:"Midnight"},bg:"#101418",ink:"#f3ead8",accent:"#c1271f",sub:"#9aa5ad",border:"checker"}
 ];
-var frameIdx=0,photos=[],stickers={star:true,tree:true,snow:false,gift:false};
-var stream=null,shooting=false,camBusy=false;
+var PAPERS=[
+ {name:{en:"Cream",id:"Krim"},bg:"#f3ead8",ink:"#14251b",sub:"#5c6b5e"},
+ {name:{en:"Pink",id:"Pink"},bg:"#f9d7e3",ink:"#5b1830",sub:"#9c4a68"},
+ {name:{en:"Lavender",id:"Lavender"},bg:"#e3d7ff",ink:"#2c1a52",sub:"#6a549e"},
+ {name:{en:"Pine",id:"Pinus"},bg:"#0d2a1a",ink:"#f3ead8",sub:"#9fc7ae"},
+ {name:{en:"Crimson",id:"Crimson"},bg:"#a81f1c",ink:"#fff7e8",sub:"#ffd9a8"},
+ {name:{en:"Black",id:"Hitam"},bg:"#101418",ink:"#f3ead8",sub:"#9aa5ad"},
+ {name:{en:"White",id:"Putih"},bg:"#ffffff",ink:"#14251b",sub:"#5c6b5e"}
+];
+var FILIGREES=[
+ {id:"none",name:{en:"None",id:"Nggak ada"}},
+ {id:"bows",name:{en:"Bows",id:"Pita"}},
+ {id:"snow",name:{en:"Snowflakes",id:"Salju"}},
+ {id:"stars",name:{en:"Stars",id:"Bintang"}},
+ {id:"garland",name:{en:"Garland",id:"Garland"}}
+];
+var FILTERS=[
+ {id:"none",name:{en:"None",id:"Nggak ada"}},
+ {id:"bw",name:{en:"B&W",id:"Hitam putih"}},
+ {id:"warm",name:{en:"Warm",id:"Hangat"}},
+ {id:"pixel",name:{en:"Pixel",id:"Pixel"}}
+];
+var frameIdx=0,paperIdx=-1,filigree="bows",photoFilter="none";
+var photos=[],stream=null,camBusy=false,shooting=false,shootToken=0;
+var boothState="intro",retakeTarget=-1,devDotsTimer=null;
+function T(en,id){return lang==="id"?id:en;}
 var PIXEL_MAPS={
  star:{map:["...X...","...X...",".XXXXX.","XXXXXXX",".XXXXX.","..X.X..",".X...X."],colors:{X:"#d9a441"}},
  tree:{map:["...X...","..XXX..",".XXOXX.","XXXXXXX","..XXX..",".XXOXX.","XXXXXXX","...T..."],colors:{X:"#2e7d4f",O:"#c1271f",T:"#7a4a21"}},
  snow:{map:["X..X..X",".X.X.X.","..XXX..","XXXXXXX","..XXX..",".X.X.X.","X..X..X"],colors:{X:"#f3ead8"}},
- gift:{map:[".X...X.","..X.X..","RRRORRR","RRRORRR","RRRORRR","RRRORRR"],colors:{X:"#d9a441",R:"#c1271f",O:"#d9a441"}}
+ bow:{map:["XX...XX","XXX.XXX","XXXXXXX",".XXOXX.","XX...XX","X.....X"],colors:{X:"#c21847",O:"#f9d7e3"}}
 };
-function drawPixelMap(ctx,def,x,y,cell){
+function drawPixelMap(ctx,def,x,y,cell,tint){
   def.map.forEach(function(row,ry){row.split("").forEach(function(ch,rx){
     if(ch==="."||!def.colors[ch])return;
-    ctx.fillStyle=def.colors[ch];ctx.fillRect(x+rx*cell,y+ry*cell,cell,cell);
+    ctx.fillStyle=tint||def.colors[ch];ctx.fillRect(x+rx*cell,y+ry*cell,cell,cell);
   });});
 }
+function effColors(){
+  var f=FRAMES[frameIdx];
+  if(paperIdx<0)return f;
+  var p=PAPERS[paperIdx];
+  return {id:f.id,border:f.border,bg:p.bg,ink:p.ink,sub:p.sub,accent:f.accent};
+}
+function drawPhotoInto(ctx,src,x,y,w,h){
+  var sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;
+  var target=w/h,cw,ch,cx0,cy0;
+  if(sw/sh>target){ch=sh;cw=sh*target;cx0=(sw-cw)/2;cy0=0;}
+  else{cw=sw;ch=sw/target;cx0=0;cy0=(sh-ch)/2;}
+  ctx.save();
+  if(photoFilter==="pixel"){
+    var tw=84,th=Math.round(84*h/w),tmp=document.createElement("canvas");
+    tmp.width=tw;tmp.height=th;
+    tmp.getContext("2d").drawImage(src,cx0,cy0,cw,ch,0,0,tw,th);
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(tmp,x,y,w,h);
+  }else{
+    if(photoFilter==="bw")ctx.filter="grayscale(1) contrast(1.06)";
+    else if(photoFilter==="warm")ctx.filter="sepia(0.45) saturate(1.35) contrast(1.05)";
+    ctx.drawImage(src,cx0,cy0,cw,ch,x,y,w,h);
+  }
+  ctx.restore();
+}
+function drawBorder(ctx,f,W,H){
+  var b=30;
+  if(f.border==="candy"){
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0,0,W,H);ctx.rect(b,b,W-2*b,H-2*b);
+    ctx.clip("evenodd");
+    ctx.translate(W/2,H/2);ctx.rotate(-0.6);
+    var span=Math.sqrt(W*W+H*H),stripe=34;
+    for(var x=-span/2,i=0;x<span/2;x+=stripe,i++){
+      ctx.fillStyle=i%2?"#ffffff":"#e75480";
+      ctx.fillRect(x,-span/2,stripe,span);
+    }
+    ctx.restore();
+    ctx.strokeStyle=f.accent;ctx.lineWidth=4;ctx.strokeRect(b,b,W-2*b,H-2*b);
+    drawPixelMap(ctx,PIXEL_MAPS.bow,14,10,9);
+    drawPixelMap(ctx,PIXEL_MAPS.bow,W-14-63,10,9);
+    drawPixelMap(ctx,PIXEL_MAPS.bow,14,H-64,9);
+    drawPixelMap(ctx,PIXEL_MAPS.bow,W-14-63,H-64,9);
+  }else if(f.border==="snow"){
+    ctx.fillStyle="#1d1038";ctx.fillRect(0,0,W,b);ctx.fillRect(0,H-b,W,b);
+    ctx.fillRect(0,0,b,H);ctx.fillRect(W-b,0,b,H);
+    ctx.strokeStyle=f.accent;ctx.lineWidth=3;ctx.strokeRect(b,b,W-2*b,H-2*b);
+    for(var y=70;y<H-70;y+=150){
+      drawPixelMap(ctx,PIXEL_MAPS.snow,4,y,3.2,"#e9e2ff");
+      drawPixelMap(ctx,PIXEL_MAPS.snow,W-26,y+70,3.2,"#e9e2ff");
+      drawPixelMap(ctx,PIXEL_MAPS.tree,3,y+74,3.4);
+      drawPixelMap(ctx,PIXEL_MAPS.tree,W-27,y-2,3.4);
+    }
+    for(var x2=70;x2<W-70;x2+=130){
+      drawPixelMap(ctx,PIXEL_MAPS.snow,x2,4,3.2,"#e9e2ff");
+      drawPixelMap(ctx,PIXEL_MAPS.snow,x2+60,H-26,3.2,"#e9e2ff");
+    }
+  }else if(f.border==="thin"){
+    ctx.strokeStyle=f.ink;ctx.lineWidth=3;ctx.strokeRect(18,18,W-36,H-36);
+    ctx.lineWidth=1;ctx.strokeRect(28,28,W-56,H-56);
+  }else{
+    var bs=16;
+    for(var cx=0;cx<W;cx+=bs){ctx.fillStyle=((cx/bs)%2===0)?f.accent:f.ink;ctx.fillRect(cx,0,bs,bs);ctx.fillRect(cx,H-bs,bs,bs);}
+    for(var cy=bs;cy<H-bs;cy+=bs){ctx.fillStyle=((cy/bs)%2===0)?f.accent:f.ink;ctx.fillRect(0,cy,bs,bs);ctx.fillRect(W-bs,cy,bs,bs);}
+  }
+}
+function drawFiligree(ctx,f,W,py,ph,gap){
+  if(filigree==="none")return;
+  var spots=[];
+  spots=[[6,py+ph-20],[W-69,py+ph-20],[6,py+2*(ph+gap)+ph-46],[W-69,py+2*(ph+gap)+ph-46]];
+  spots.forEach(function(s){
+    ctx.fillStyle="rgba(3,13,7,0.75)";ctx.fillRect(s[0]+5,s[1]+5,70,62);
+    if(filigree==="bows")drawPixelMap(ctx,PIXEL_MAPS.bow,s[0],s[1],9);
+    else if(filigree==="snow")drawPixelMap(ctx,PIXEL_MAPS.snow,s[0],s[1],9,f.id==="ecru"?"#8FA998":null);
+    else drawPixelMap(ctx,PIXEL_MAPS.star,s[0],s[1],9);
+  });
+  if(filigree==="garland"){
+    var rows=[150,py+ph+gap/2,py+2*ph+gap+gap/2,py+3*ph+2*gap+gap/2];
+    rows.forEach(function(ry,r){
+      for(var x=70;x<W-60;x+=26){
+        var sag=Math.sin((x-70)/(W-140)*Math.PI)*14;
+        ctx.fillStyle=(Math.round(x/26)+r)%3===0?f.accent:((Math.round(x/26)%2)?"#2e7d4f":"#c1271f");
+        ctx.fillRect(x,ry+sag,11,11);
+      }
+    });
+  }
+}
+function fitFont(ctx,text,weight,size,family,maxW){
+  var s=size;
+  ctx.font=weight+" "+s+"px "+family;
+  while(ctx.measureText(text).width>maxW&&s>24){s-=4;ctx.font=weight+" "+s+"px "+family;}
+  return s;
+}
 function drawStrip(){
-  var cv=$("stripCanvas"),ctx=cv.getContext("2d"),f=FRAMES[frameIdx],W=cv.width,H=cv.height;
+  var cv=$("stripCanvas");if(!cv)return;
+  var ctx=cv.getContext("2d"),f=effColors(),W=cv.width,H=cv.height;
   ctx.fillStyle=f.bg;ctx.fillRect(0,0,W,H);
-  var bs=16;
-  for(var x=0;x<W;x+=bs){ctx.fillStyle=((x/bs)%2===0)?f.accent:f.ink;ctx.fillRect(x,0,bs,bs);ctx.fillRect(x,H-bs,bs,bs);}
-  for(var y=bs;y<H-bs;y+=bs){ctx.fillStyle=((y/bs)%2===0)?f.accent:f.ink;ctx.fillRect(0,y,bs,bs);ctx.fillRect(W-bs,y,bs,bs);}
-  ctx.textAlign="center";ctx.fillStyle=f.ink;
-  ctx.font='600 54px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText("Secret Santa",W/2,84);
+  drawBorder(ctx,f,W,H);
+  ctx.textAlign="center";
   ctx.fillStyle=f.accent;
-  ctx.font='italic 600 64px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText("Amboi",W/2,148);
-  var px=40,pw=560,ph=400,gap=20,py=176;
+  ctx.font='400 34px VT323, monospace';
+  ctx.fillText("h o l i d a y  p h o t o b o o t h",W/2,94);
+  ctx.fillStyle=f.ink;
+  fitFont(ctx,"Secret Santa Amboi",'italic 600',76,'"Cormorant Garamond", Georgia, serif',W-140);
+  ctx.fillText("Secret Santa Amboi",W/2,168);
+  var px=64,pw=672,ph=480,gap=26,py=196;
   for(var i=0;i<4;i++){
     var yy=py+i*(ph+gap);
     ctx.fillStyle=f.ink;ctx.fillRect(px-5,yy-5,pw+10,ph+10);
-    var src=photos[i];
-    if(src){
-      var sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;
-      var target=pw/ph,cw,ch,cx0,cy0;
-      if(sw/sh>target){ch=sh;cw=sh*target;cx0=(sw-cw)/2;cy0=0;}
-      else{cw=sw;ch=sw/target;cx0=0;cy0=(sh-ch)/2;}
-      ctx.drawImage(src,cx0,cy0,cw,ch,px,yy,pw,ph);
-    }else{
-      ctx.fillStyle=(f.id==="cream")?"#ddd3ba":"rgba(243,234,216,0.13)";
-      ctx.fillRect(px,yy,pw,ph);
+    if(photos[i])drawPhotoInto(ctx,photos[i],px,yy,pw,ph);
+    else{
+      ctx.fillStyle="rgba(255,255,255,0.30)";ctx.fillRect(px,yy,pw,ph);
       ctx.fillStyle=f.sub;
-      ctx.font='600 90px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(String(i+1),W/2,yy+ph/2+32);
+      ctx.font='italic 600 110px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(String(i+1),W/2,yy+ph/2+40);
     }
   }
-  var spots={star:[px+pw-78,py-14],tree:[px-16,py+(ph+gap)-30],snow:[px+pw-80,py+2*(ph+gap)-16],gift:[px-10,py+3*(ph+gap)+ph-64]};
-  Object.keys(stickers).forEach(function(k){
-    if(!stickers[k])return;
-    var s=spots[k];
-    ctx.fillStyle="rgba(3,13,7,0.85)";ctx.fillRect(s[0]+6,s[1]+6,76,76);
-    drawPixelMap(ctx,PIXEL_MAPS[k],s[0],s[1],11);
-  });
-  var fy=py+4*ph+3*gap;
+  drawFiligree(ctx,f,W,py,ph,gap);
+  var caption=($("captionInput")&&$("captionInput").value.trim())||"Secret Santa Amboi";
+  var dateStr=($("dateInput")&&$("dateInput").value.trim())||"25.12.2026";
   ctx.fillStyle=f.ink;
-  ctx.font='600 40px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText("Merry Amboi Christmas",W/2,fy+56);
-  ctx.fillStyle=f.sub;ctx.font='700 20px Archivo, sans-serif';
-  ctx.fillText("2 5 . 1 2 . 2 0 2 6",W/2,fy+94);
-  $("downloadBtn").disabled=photos.length<4;
-  $("retakeBtn").classList.toggle("hidden",photos.length===0);
+  fitFont(ctx,caption,'italic 600',62,'"Cormorant Garamond", Georgia, serif',W-150);
+  ctx.fillText(caption,W/2,2286);
+  ctx.fillStyle=f.sub;
+  ctx.font='400 38px VT323, monospace';
+  ctx.fillText(dateStr.split("").join(" "),W/2,2344);
+  $("downloadBtn").disabled=photos.filter(Boolean).length<4;
+}
+function chipRow(id,items,activeId,onPick){
+  $(id).innerHTML=items.map(function(it,i){
+    var sw=it.sw?'<span class="sw" style="background:'+it.sw+'"></span>':"";
+    return '<button type="button" class="chip'+(it.id===activeId?" on":"")+'" data-v="'+it.id+'">'+sw+esc(it.label)+"</button>";
+  }).join("");
+  $(id).onclick=function(e){
+    var btn=e.target.closest("[data-v]");if(!btn)return;
+    onPick(btn.dataset.v);sfxClick();
+  };
 }
 function renderBoothChrome(){
-  $("frameName").textContent=FRAMES[frameIdx].name[lang];
-  $("frameRow").innerHTML=FRAMES.map(function(f,i){
-    return '<button type="button" class="frame-swatch'+(i===frameIdx?" on":"")+'" data-frame="'+i+
-      '" style="background:'+f.bg+'" aria-label="'+esc(f.name[lang])+'"><i style="background:'+f.accent+'"></i><i></i><i></i><i></i></button>';
+  chipRow("frameRow",FRAMES.map(function(f,i){return{id:String(i),label:f.name[lang],sw:f.bg};}),String(frameIdx),
+    function(v){frameIdx=Number(v);renderBoothChrome();});
+  chipRow("paperRow",[{id:"-1",label:T("Frame paper","Kertas frame")}].concat(PAPERS.map(function(p,i){
+    return{id:String(i),label:p.name[lang],sw:p.bg};})),String(paperIdx),
+    function(v){paperIdx=Number(v);renderBoothChrome();});
+  chipRow("filigreeRow",FILIGREES.map(function(x){return{id:x.id,label:x.name[lang]};}),filigree,
+    function(v){filigree=v;renderBoothChrome();});
+  chipRow("filterRow",FILTERS.map(function(x){return{id:x.id,label:x.name[lang]};}),photoFilter,
+    function(v){photoFilter=v;renderBoothChrome();});
+  $("photoActions").innerHTML=[0,1,2,3].map(function(i){
+    return '<div class="photo-act"><span class="n">'+(i+1)+'</span>'+
+      '<button type="button" data-retake="'+i+'">'+T("Retake","Ulang")+'</button>'+
+      '<button type="button" data-save="'+i+'">↓ PNG</button></div>';
   }).join("");
   drawStrip();
 }
-$("frameRow").addEventListener("click",function(e){
-  var btn=e.target.closest("[data-frame]");if(!btn)return;
-  frameIdx=Number(btn.dataset.frame);renderBoothChrome();sfxClick();
+$("photoActions").addEventListener("click",function(e){
+  var r=e.target.closest("[data-retake]"),s=e.target.closest("[data-save]");
+  if(r)retakeSingle(Number(r.dataset.retake));
+  if(s)downloadPhoto(Number(s.dataset.save));
 });
-$("stickerRow").addEventListener("click",function(e){
-  var btn=e.target.closest("[data-sticker]");if(!btn)return;
-  var k=btn.dataset.sticker;stickers[k]=!stickers[k];
-  btn.classList.toggle("on",stickers[k]);drawStrip();sfxClick();
-});
+$("captionInput").addEventListener("input",drawStrip);
+$("dateInput").addEventListener("input",drawStrip);
 function setDots(done,now){
   var dots=$("shotDots").children;
   for(var i=0;i<4;i++)dots[i].className=i<done?"done":(i===now?"now":"");
 }
 function showPose(text){var bar=$("poseBar");bar.textContent=text;bar.classList.remove("hidden");}
-
+function setBoothState(state){
+  boothState=state;
+  $("boothIntro").classList.toggle("hidden",state!=="intro");
+  $("boothMain").classList.toggle("hidden",state==="intro");
+  $("resultsHead").classList.toggle("hidden",state!=="results");
+  $("designsPanel").classList.toggle("hidden",state!=="results");
+  $("slotHead").classList.toggle("hidden",state!=="developing");
+  $("takeBtn").disabled=!((state==="live"||state==="results")&&stream&&!shooting);
+  if(state!=="developing"&&devDotsTimer){clearInterval(devDotsTimer);devDotsTimer=null;}
+}
 function camFail(name){
-  var err=$("camError");
   var msg;
   if(name==="NotAllowedError"||name==="PermissionDeniedError")
-    msg=lang==="id"?"Ditolak. Izinkan kamera → coba lagi.":"Denied. Allow camera → retry.";
+    msg=T("Denied. Allow camera → retry, or upload photos.","Ditolak. Izinkan kamera → coba lagi, atau upload foto.");
   else if(name==="NotFoundError"||name==="OverconstrainedError")
-    msg=lang==="id"?"Kamera nggak ketemu.":"No camera found.";
+    msg=T("No camera found. Upload photos instead.","Kamera nggak ketemu. Upload foto aja.");
   else if(name==="NotReadableError")
-    msg=lang==="id"?"Kamera dipakai app lain.":"Camera busy in another app.";
+    msg=T("Camera busy in another app.","Kamera dipakai app lain.");
   else if(name==="insecure")
-    msg=lang==="id"?"Panel ini blokir kamera. Upload foto.":"This panel blocks camera. Upload photos.";
+    msg=T("This panel blocks camera. Upload photos.","Panel ini blokir kamera. Upload foto.");
   else
-    msg=(lang==="id"?"Kamera gagal":"Camera failed")+" ("+name+").";
+    msg=T("Camera failed","Kamera gagal")+" ("+name+").";
   $("camErrorText").textContent=msg;
-  err.classList.remove("hidden");
+  $("camError").classList.remove("hidden");
+  $("stageMsg").textContent=T("no camera — upload","nggak ada kamera");
+  $("camBtn").classList.remove("hidden");
+  setBoothState("nocam");
   sfxBad();
 }
-function tryCamera(){
-  if(camBusy||stream)return;
+function onStream(s){
+  stream=s;camBusy=false;
+  var v=$("cam");v.srcObject=s;v.classList.remove("hidden");
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+  $("stageEmpty").classList.add("hidden");
   $("camError").classList.add("hidden");
+  setBoothState("live");
+  showPose(T("take 4 photos","ambil 4 foto"));
+  sfxGood();
+}
+function tryCamera(){
+  if(camBusy)return;
+  if(stream){setBoothState("live");return;}
+  $("camError").classList.add("hidden");
+  $("camBtn").classList.add("hidden");
+  $("stageEmpty").classList.remove("hidden");
+  $("stageMsg").textContent="waiting for camera...";
+  setBoothState("waiting");
   if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     camFail("insecure");return;
   }
   camBusy=true;
-  var btn=$("camBtn");
-  btn.disabled=true;
-  btn.textContent=lang==="id"?"Minta izin…":"Asking…";
   navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:960}},audio:false})
-  .then(function(s){
-    stream=s;camBusy=false;
-    var v=$("cam");v.srcObject=s;v.classList.remove("hidden");
-    var playPromise=v.play();if(playPromise&&playPromise.catch)playPromise.catch(function(){});
-    $("stageEmpty").classList.add("hidden");
-    $("camError").classList.add("hidden");
-    $("shootBtn").disabled=false;
-    $("camOffBtn").classList.remove("hidden");
-    showPose(lang==="id"?"Kamera nyala.":"Camera on.");
-    sfxGood();
-  })
+  .then(onStream)
   .catch(function(e){
-    if(e&&(e.name==="OverconstrainedError"||e.name==="NotFoundError")&&!tryCamera.retried){
-      tryCamera.retried=true;
-      navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(function(s2){
-        stream=s2;camBusy=false;tryCamera.retried=false;
-        var v=$("cam");v.srcObject=s2;v.classList.remove("hidden");
-        var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});
-        $("stageEmpty").classList.add("hidden");$("camError").classList.add("hidden");
-        $("shootBtn").disabled=false;$("camOffBtn").classList.remove("hidden");
-        showPose(lang==="id"?"Kamera nyala.":"Camera on.");
-        sfxGood();
-      }).catch(function(e2){
-        camBusy=false;tryCamera.retried=false;
-        var b2=$("camBtn");b2.disabled=false;
-        b2.textContent=lang==="id"?"▶ Coba kamera":"▶ Try camera";
-        camFail(e2&&e2.name?e2.name:"error");
-      });
+    if(e&&(e.name==="OverconstrainedError"||e.name==="NotFoundError")){
+      navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(onStream)
+      .catch(function(e2){camBusy=false;camFail(e2&&e2.name?e2.name:"error");});
       return;
     }
-    camBusy=false;
-    btn.disabled=false;
-    btn.textContent=lang==="id"?"▶ Coba kamera":"▶ Try camera";
-    camFail(e&&e.name?e.name:"error");
+    camBusy=false;camFail(e&&e.name?e.name:"error");
   });
 }
-$("camBtn").addEventListener("click",tryCamera);
-$("camBtnTop").addEventListener("click",tryCamera);
-$("uploadBtnTop").addEventListener("click",function(){$("uploadInput").click();});
-$("uploadBtnErr").addEventListener("click",function(){$("uploadInput").click();});
-$("camRetry").addEventListener("click",tryCamera);
-$("camOffBtn").addEventListener("click",function(){
+function stopCamera(){
+  shootToken++;shooting=false;
   if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
   var v=$("cam");v.srcObject=null;v.classList.add("hidden");
-  $("stageEmpty").classList.remove("hidden");
-  var btn=$("camBtn");btn.disabled=false;
-  btn.textContent=lang==="id"?"▶ Coba kamera":"▶ Try camera";
-  $("shootBtn").disabled=true;
-  $("camOffBtn").classList.add("hidden");
+  $("countOverlay").classList.add("hidden");
   $("poseBar").classList.add("hidden");
-  sfxClick();
-});
+  $("stageEmpty").classList.remove("hidden");
+  $("stageMsg").textContent="waiting for camera...";
+  $("camBtn").classList.remove("hidden");
+}
 function captureFrame(){
   var v=$("cam"),cv=document.createElement("canvas");
   cv.width=1120;cv.height=800;
@@ -1111,35 +1328,109 @@ function captureFrame(){
   ctx.drawImage(v,cx0,cy0,cw,ch,0,0,cv.width,cv.height);
   return cv;
 }
-$("shootBtn").addEventListener("click",function(){
+function flashNow(){
+  var flash=$("flash");
+  flash.style.transition="none";flash.style.opacity="0.95";
+  requestAnimationFrame(function(){flash.style.transition="opacity .4s";flash.style.opacity="0";});
+}
+async function shootOne(i,pose,token){
+  setDots(photos.filter(Boolean).length,i);
+  showPose((i+1)+"/4 — "+pose[lang]);
+  await wait(1400);
+  if(token!==shootToken)return false;
+  var overlay=$("countOverlay");
+  overlay.classList.remove("hidden");
+  for(var n=3;n>=1;n--){
+    overlay.textContent=String(n);beep(n===1?990:660,0.14);
+    await wait(720);
+    if(token!==shootToken){overlay.classList.add("hidden");return false;}
+  }
+  overlay.classList.add("hidden");
+  flashNow();sfxShutter();
+  photos[i]=captureFrame();
+  drawStrip();setDots(photos.filter(Boolean).length,-1);
+  await wait(600);
+  return token===shootToken;
+}
+async function developing(token){
+  setBoothState("developing");
+  showPose("developing...");
+  var label=$("slotLabel"),dots=0;
+  label.textContent="developing...";
+  if(devDotsTimer)clearInterval(devDotsTimer);
+  devDotsTimer=setInterval(function(){
+    dots=(dots+1)%4;
+    label.textContent="developing"+".".repeat(dots);
+  },380);
+  var vp=$("stripViewport"),cv=$("stripCanvas");
+  drawStrip();
+  $("slotHead").scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"center"});
+  vp.classList.add("dropping");
+  cv.classList.remove("drop-anim");
+  cv.style.transform=reducedMotion?"none":"translateY(-97%)";
+  void cv.offsetWidth;
+  if(!reducedMotion){
+    cv.classList.add("drop-anim");
+    cv.style.transform="translateY(0)";
+  }
+  beep(440,0.12);beep(554,0.12,0.25);beep(659,0.14,0.5);
+  await wait(reducedMotion?500:2700);
+  if(token!==shootToken)return;
+  vp.classList.remove("dropping");
+  cv.classList.remove("drop-anim");
+  cv.style.transform="";
+  setBoothState("results");
+  showPose(T("results!! Download, share, print, repeat!","results!! Download, share, print, repeat!"));
+  sfxGood();confettiBurst();
+}
+async function takeFour(){
   if(shooting||!stream)return;
-  shooting=true;$("shootBtn").disabled=true;
+  shooting=true;retakeTarget=-1;
+  var token=++shootToken;
   photos=[];drawStrip();setDots(0,-1);
-  var poses=shuffle(POSES).slice(0,4),overlay=$("countOverlay");
-  (async function(){
-    for(var i=0;i<4;i++){
-      setDots(i,i);
-      showPose((i+1)+"/4 — "+poses[i][lang]);
-      await wait(1500);
-      overlay.classList.remove("hidden");
-      for(var n=3;n>=1;n--){overlay.textContent=String(n);beep(n===1?990:660,0.14);await wait(720);}
-      overlay.classList.add("hidden");
-      var flash=$("flash");
-      flash.style.transition="none";flash.style.opacity="0.95";
-      sfxShutter();
-      photos.push(captureFrame());
-      drawStrip();setDots(i+1,-1);
-      requestAnimationFrame(function(){flash.style.transition="opacity .4s";flash.style.opacity="0";});
-      await wait(650);
-    }
-    showPose(lang==="id"?"Beres → Download PNG.":"Done → Download PNG.");
-    sfxGood();confettiBurst();
-    shooting=false;$("shootBtn").disabled=false;
-  })();
+  setBoothState("live");
+  var poses=shuffle(POSES).slice(0,4);
+  for(var i=0;i<4;i++){
+    var ok=await shootOne(i,poses[i],token);
+    if(!ok){shooting=false;setBoothState(stream?"live":"intro");return;}
+  }
+  shooting=false;
+  await developing(token);
+}
+async function retakeSingle(i){
+  if(shooting)return;
+  if(!stream){retakeTarget=i;$("singleInput").click();return;}
+  shooting=true;retakeTarget=i;
+  var token=++shootToken;
+  setBoothState("live");
+  window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"});
+  var ok=await shootOne(i,pick(POSES),token);
+  shooting=false;retakeTarget=-1;
+  if(!ok){setBoothState("results");return;}
+  await developing(token);
+}
+$("startBoothBtn").addEventListener("click",function(){sfxClick();tryCamera();});
+$("camBtn").addEventListener("click",tryCamera);
+$("camRetry").addEventListener("click",tryCamera);
+$("takeBtn").addEventListener("click",takeFour);
+$("stopBtn").addEventListener("click",function(){
+  sfxClick();
+  if(shooting){
+    shootToken++;shooting=false;
+    $("countOverlay").classList.add("hidden");
+    setBoothState(stream?"live":"intro");
+    showPose(T("Stopped. Take four when ready.","Stop. Take four kalo siap."));
+    return;
+  }
+  stopCamera();
+  setBoothState(photos.filter(Boolean).length>=4?"results":"intro");
 });
+$("uploadBtnIntro").addEventListener("click",function(){$("uploadInput").click();});
 $("uploadBtn").addEventListener("click",function(){$("uploadInput").click();});
+$("uploadBtnErr").addEventListener("click",function(){$("uploadInput").click();});
 $("uploadInput").addEventListener("change",function(){
   var files=Array.prototype.slice.call(this.files||[]).slice(0,4);
+  this.value="";
   if(!files.length)return;
   var loaded=[],pending=files.length;
   files.forEach(function(file,idx){
@@ -1148,38 +1439,84 @@ $("uploadInput").addEventListener("change",function(){
       loaded[idx]=img;
       if(--pending===0){
         var imgs=loaded.filter(Boolean);
+        if(!imgs.length){sfxBad();return;}
         photos=[];
         for(var i=0;i<4;i++)photos.push(imgs[i%imgs.length]);
-        setDots(4,-1);drawStrip();
-        showPose(lang==="id"?"Foto masuk → Download PNG.":"Photos in → Download PNG.");
-        $("stageEmpty").classList.add("hidden");
-        sfxGood();confettiBurst();
+        setDots(4,-1);
+        $("camError").classList.add("hidden");
+        developing(++shootToken);
       }
     };
-    img.onerror=function(){if(--pending===0&&loaded.filter(Boolean).length===0)sfxBad();};
+    img.onerror=function(){if(--pending===0&&!loaded.filter(Boolean).length)sfxBad();};
     img.src=URL.createObjectURL(file);
   });
-  this.value="";
 });
-$("retakeBtn").addEventListener("click",function(){
-  photos=[];setDots(0,-1);drawStrip();
-  showPose(lang==="id"?"Ulang. Muka lebih jelek.":"Redo. Worse faces.");
+$("singleInput").addEventListener("change",function(){
+  var file=(this.files||[])[0];this.value="";
+  if(!file||retakeTarget<0)return;
+  var img=new Image(),idx=retakeTarget;retakeTarget=-1;
+  img.onload=function(){photos[idx]=img;drawStrip();developing(++shootToken);};
+  img.onerror=function(){sfxBad();};
+  img.src=URL.createObjectURL(file);
+});
+$("retakeAllBtn").addEventListener("click",function(){
   sfxClick();
+  if(stream){setBoothState("live");showPose(T("take 4 photos","ambil 4 foto"));window.scrollTo(0,0);}
+  else setBoothState("intro");
 });
+function saveBlob(blob,name){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
 $("downloadBtn").addEventListener("click",function(){
-  if(photos.length<4)return;
+  if(photos.filter(Boolean).length<4)return;
   drawStrip();
   $("stripCanvas").toBlob(function(blob){
-    if(!blob)return;
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="secret-santa-amboi-strip.png";
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    sfxGood();
+    if(blob){saveBlob(blob,"secret-santa-amboi-strip.png");sfxGood();}
   },"image/png");
 });
+function downloadPhoto(i){
+  if(!photos[i])return;
+  var cv=document.createElement("canvas");
+  cv.width=1120;cv.height=800;
+  drawPhotoInto(cv.getContext("2d"),photos[i],0,0,1120,800);
+  cv.toBlob(function(blob){
+    if(blob)saveBlob(blob,"secret-santa-amboi-photo-"+(i+1)+".png");
+  },"image/png");
+}
+$("downloadAllBtn").addEventListener("click",function(){
+  sfxClick();
+  [0,1,2,3].forEach(function(i){setTimeout(function(){downloadPhoto(i);},i*420);});
+});
+document.addEventListener("keydown",function(e){
+  if(e.code!=="Space"&&e.key!==" ")return;
+  if(location.hash!=="#/photobooth"||boothState!=="live"||shooting||!stream)return;
+  var t=e.target;
+  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="BUTTON"))return;
+  e.preventDefault();takeFour();
+});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawStrip();});
+
+/* router: photobooth is its own page */
+function route(){
+  var booth=location.hash==="#/photobooth";
+  $("boothPage").classList.toggle("hidden",!booth);
+  document.querySelector("main").classList.toggle("hidden",booth);
+  $("lights").classList.toggle("hidden",booth);
+  if(booth){
+    window.scrollTo(0,0);
+    if(boothState==="intro"&&photos.filter(Boolean).length>=4)setBoothState("results");
+    drawStrip();
+  }else if(stream||shooting){
+    stopCamera();
+    setBoothState(photos.filter(Boolean).length>=4?"results":"intro");
+  }
+}
+window.addEventListener("hashchange",route);
+setBoothState("intro");
+route();
 
 /* guess the number */
 var numState=null;
