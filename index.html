@@ -42,6 +42,7 @@ button,input{font:inherit} button{cursor:pointer;min-height:44px} a{color:inheri
 .tgl.on{color:var(--gold);border-bottom-color:var(--gold)}
 .bgm-fallback{color:var(--sage);font-size:12px;font-weight:600}
 .bgm-fallback a{color:var(--gold)}
+#bgmYtWrap{position:fixed;left:-9999px;bottom:0;width:200px;height:113px;opacity:0;pointer-events:none;overflow:hidden}
 .lang{display:flex;gap:2px}
 .lang button{background:none;color:var(--sage);border:0;padding:8px 10px;font-weight:800;min-height:40px}
 .lang button.on{background:var(--ink);color:var(--black)}
@@ -271,8 +272,9 @@ footer .huge em{color:var(--red)}
   <span class="date">25.12.2026</span>
   <span class="spacer"></span>
   <button class="tgl" id="bgmToggle" type="button" aria-pressed="false">♫ BGM OFF</button>
-  <span class="bgm-fallback hidden" id="bgmFallback"><span data-en="bgm.mp3 missing." data-id="bgm.mp3 nggak ada.">bgm.mp3 nggak ada.</span> <a href="https://www.youtube.com/watch?v=Dvmn4istSNQ" target="_blank" rel="noopener">YouTube ↗</a></span>
+  <span class="bgm-fallback hidden" id="bgmFallback"><span data-en="BGM blocked." data-id="BGM keblok.">BGM keblok.</span> <a href="https://www.youtube.com/watch?v=Dvmn4istSNQ" target="_blank" rel="noopener">YouTube ↗</a></span>
   <audio id="bgmAudio" loop preload="metadata"></audio>
+  <div id="bgmYtWrap" aria-hidden="true"><div id="bgmYt"></div></div>
   <button class="tgl on" id="snowToggle" type="button" aria-pressed="true">SNOW ON</button>
   <button class="tgl on" id="sfxToggle" type="button" aria-pressed="true">SFX ON</button>
   <div class="lang" role="group" aria-label="Language">
@@ -557,32 +559,136 @@ $("sfxToggle").addEventListener("click",function(){
   if(sfxOn)sfxClick();
 });
 
-/* bgm: local bgm.mp3 beside this file, tap to play/pause */
+/* bgm: tap to play/pause. Local bgm.mp3 beside this file wins (laptop);
+   if it's missing (published version), hidden youtube-nocookie embed plays
+   the same playlist video instead. No autoplay either way. */
 (function bgm(){
   var btn=$("bgmToggle"),audio=$("bgmAudio"),fallback=$("bgmFallback");
+  var VIDEO_ID="Dvmn4istSNQ";
+  var desired=false,localMissing=false,mode=null; /* mode: "local" | "youtube" */
+  var ytPlayer=null,ytReady=false,ytLoading=false,ytLoadFailed=false;
+  var ytWatchdog=null,watchdogTries=0;
   audio.volume=0.3;
   function sync(){
-    var playing=!audio.paused&&!audio.ended;
-    btn.textContent=playing?"♫ BGM ON":"♫ BGM OFF";
-    btn.classList.toggle("on",playing);
-    btn.setAttribute("aria-pressed",String(playing));
+    btn.textContent=desired?"♫ BGM ON":"♫ BGM OFF";
+    btn.classList.toggle("on",desired);
+    btn.setAttribute("aria-pressed",String(desired));
   }
-  function missing(){
+  function clearWatchdog(){
+    if(ytWatchdog){clearTimeout(ytWatchdog);ytWatchdog=null;}
+  }
+  function failYouTube(){
+    desired=false;clearWatchdog();
     fallback.classList.remove("hidden");
     sync();
   }
-  audio.addEventListener("playing",function(){fallback.classList.add("hidden");sync();});
-  audio.addEventListener("pause",sync);
-  audio.addEventListener("error",missing,true);
-  audio.src="bgm.mp3";
-  audio.load();
-  if(audio.error||audio.networkState===3)missing();
-  btn.addEventListener("click",function(){
-    if(!audio.paused){audio.pause();return;}
+  /* embed blocked (e.g. no VPN in China): never actually starts playing */
+  function armWatchdog(){
+    clearWatchdog();
+    ytWatchdog=setTimeout(function(){
+      ytWatchdog=null;
+      if(!desired||mode!=="youtube")return;
+      var st=-1;
+      try{st=(ytPlayer&&ytPlayer.getPlayerState)?ytPlayer.getPlayerState():-1;}catch(e){}
+      if(st===1)return; /* playing */
+      if(st===3&&watchdogTries<3){watchdogTries++;armWatchdog();return;} /* buffering */
+      failYouTube();
+    },8000);
+  }
+  function createPlayer(){
+    ytPlayer=new YT.Player("bgmYt",{
+      host:"https://www.youtube-nocookie.com",
+      width:"200",height:"113",videoId:VIDEO_ID,
+      playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,loop:1,playlist:VIDEO_ID},
+      events:{
+        onReady:function(e){
+          ytReady=true;ytLoading=false;ytLoadFailed=false;
+          e.target.setVolume(30);
+          if(desired&&mode==="youtube")e.target.playVideo();
+        },
+        onStateChange:function(e){
+          if(e.data===1){fallback.classList.add("hidden");clearWatchdog();}
+          else if(e.data===0&&desired&&mode==="youtube"){e.target.seekTo(0,true);e.target.playVideo();}
+        },
+        onError:function(){
+          ytLoading=false;ytLoadFailed=true;
+          if(desired&&mode==="youtube")failYouTube();
+        }
+      }
+    });
+  }
+  function loadPlayer(){
+    if(ytReady||ytLoading)return;
+    ytLoading=true;
+    if(window.YT&&window.YT.Player){createPlayer();return;}
+    var prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){
+      if(prev)prev();
+      createPlayer();
+    };
+    var s=document.createElement("script");
+    s.src="https://www.youtube.com/iframe_api";
+    s.onerror=function(){
+      ytLoading=false;ytLoadFailed=true;
+      if(desired&&mode==="youtube")failYouTube();
+    };
+    document.head.appendChild(s);
+  }
+  function startYouTube(){
+    mode="youtube";watchdogTries=0;
+    if(ytReady&&ytPlayer){
+      ytPlayer.setVolume(30);
+      ytPlayer.playVideo();
+      armWatchdog();
+      return;
+    }
+    if(ytLoadFailed&&!ytLoading){
+      /* preload already proved it's blocked: say so now, retry for next tap */
+      failYouTube();
+      ytLoadFailed=false;
+      loadPlayer();
+      return;
+    }
+    loadPlayer(); /* onReady plays, since desired is true */
+    armWatchdog();
+  }
+  function playLocal(){
     audio.volume=0.3;
-    if(audio.error)audio.load();
-    var p=audio.play();
-    if(p&&p.catch)p.catch(function(){missing();});
+    var p;
+    try{p=audio.play();}catch(e){localMissing=true;startYouTube();return;}
+    if(p&&p.then){
+      p.then(function(){
+        mode="local";fallback.classList.add("hidden");
+      },function(){
+        if(!desired)return; /* paused again before it started */
+        localMissing=true;startYouTube();
+      });
+    }else{
+      mode="local";
+    }
+  }
+  audio.addEventListener("playing",function(){
+    mode="local";fallback.classList.add("hidden");
+  });
+  audio.addEventListener("error",function(){
+    if(localMissing)return;
+    localMissing=true;
+    if(desired&&mode!=="youtube")startYouTube();
+    else loadPlayer(); /* published version: get the embed ready for the tap */
+  },true);
+  audio.src="bgm.mp3";
+  audio.load(); /* missing file surfaces via the error event / play() rejection */
+  btn.addEventListener("click",function(){
+    if(desired){
+      desired=false;clearWatchdog();
+      if(!audio.paused)audio.pause();
+      if(ytReady&&ytPlayer)ytPlayer.pauseVideo();
+      sync();
+      return;
+    }
+    desired=true;sync();
+    if(mode==="youtube"||localMissing)startYouTube();
+    else playLocal();
   });
   sync();
 })();
