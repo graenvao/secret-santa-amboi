@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Secret Santa Amboi — 25.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Archivo:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1B12; --bg2:#122A1C; --ink:#F5F2EB; --sage:#8FA998;
+  --red:#9E2A2B; --gold:#C5A059; --black:#060F0A;
+}
+*{box-sizing:border-box;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--red);color:var(--ink)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:90;transition:opacity .35s}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.confetti-bit{position:absolute;top:-14px}
+header,main{position:relative;z-index:2}
+button,input{font:inherit} button{cursor:pointer;min-height:44px} a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.pix{font-family:VT323,monospace}
+
+/* top bar: plain text, gold hairline */
+.topbar{position:sticky;top:0;z-index:70;background:var(--bg);border-bottom:1px solid var(--gold);
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:8px clamp(14px,4vw,44px)}
+.brand{font-weight:800;letter-spacing:.12em;font-size:13px;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand .dot{width:10px;height:10px;background:var(--red);flex:none}
+.topbar .date{color:var(--sage);font-size:14px;font-weight:600}
+.spacer{flex:1}
+.tgl{background:none;text-decoration:none;border:0;color:var(--sage);padding:8px 2px;font-weight:700;font-size:13px;letter-spacing:.08em;border-bottom:3px solid transparent}
+.tgl:hover{color:var(--ink)}
+.tgl.on{color:var(--gold);border-bottom-color:var(--gold)}
+.bgm-fallback{color:var(--sage);font-size:12px;font-weight:600}
+.bgm-fallback a{color:var(--gold)}
+.lang{display:flex;gap:2px}
+.lang button{background:none;color:var(--sage);border:0;padding:8px 10px;font-weight:800;min-height:40px}
+.lang button.on{background:var(--ink);color:var(--black)}
+.ext-btn{background:var(--red);color:var(--ink);text-decoration:none;font-weight:800;padding:10px 16px;
+  display:inline-flex;align-items:center;min-height:44px;box-shadow:4px 4px 0 var(--gold)}
+.ext-btn:hover{background:var(--ink);color:var(--black)}
+.ext-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--gold)}
+#lights{position:relative;height:30px;overflow:hidden;background:transparent}
+#lights svg{width:100%;height:30px;display:block}
+.bulb{animation:tw 2.8s steps(2,end) infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* hero poster */
+.hero{position:relative;padding:clamp(10px,3vw,36px) clamp(14px,4vw,44px) 0;
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.85fr);gap:0;align-items:end}
+.hero .when{letter-spacing:.3em;font-size:13px;font-weight:700;color:var(--gold);margin:0 0 14px}
+.hero .when::before{content:"■ ";color:var(--red)}
+.hero h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:.84;
+  font-size:clamp(72px,13.5vw,196px);letter-spacing:-.015em}
+.hero h1 em{display:block;font-style:italic;color:var(--red);margin-left:16%}
+.tree-wrap{display:flex;justify-content:flex-end;align-items:flex-end;margin-left:-6vw}
+#tree{width:min(430px,42vw);height:auto;image-rendering:pixelated}
+
+/* ledger menu */
+.menu{border-top:2px solid var(--gold);margin-top:clamp(18px,4vw,44px)}
+.menu a{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:16px;min-height:88px;
+  padding:10px clamp(14px,4vw,44px);text-decoration:none;border-bottom:1px solid var(--gold)}
+.menu a:hover{background:var(--red)}
+.menu a:hover .name{transform:translateX(14px)}
+.menu a:hover .num,.menu a:hover .tag{color:var(--ink)}
+.menu .num{font-family:VT323,monospace;color:var(--gold);font-size:30px}
+.menu .name{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(34px,5vw,56px);font-weight:600;line-height:1}
+.menu .tag{color:var(--sage);font-weight:600;font-size:15px;text-align:right}
+.menu a.ext .name{color:var(--gold)}
+.menu a.ext:hover .name{color:var(--ink)}
+
+/* sections */
+section.game{padding:clamp(40px,7vw,84px) clamp(14px,4vw,44px);border-bottom:1px solid var(--gold);scroll-margin-top:64px}
+section.game.alt{background:var(--bg2)}
+.sec-head{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.sec-head .num{font-family:VT323,monospace;color:var(--red);font-size:clamp(34px,5vw,54px)}
+.sec-head h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+  font-size:clamp(48px,8vw,104px);line-height:.92}
+.how{color:var(--sage);font-size:clamp(16px,2.2vw,20px);font-weight:600;margin:12px 0 30px}
+.how b{color:var(--gold)}
+.btn{background:var(--ink);color:var(--black);border:2px solid var(--ink);padding:13px 24px;font-weight:800;font-size:17px;
+  display:inline-flex;align-items:center;gap:10px;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--bg);color:var(--ink)}
+.btn.red{background:var(--red);color:var(--ink);border-color:var(--red);box-shadow:5px 5px 0 var(--gold)}
+.btn.red:hover{background:var(--ink);color:var(--black);border-color:var(--ink)}
+.btn.red:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--gold)}
+.btn.green{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.btn.green:hover{background:var(--bg);color:var(--gold)}
+.btn.gold{background:var(--gold);color:var(--black);border-color:var(--gold);box-shadow:5px 5px 0 var(--red)}
+.btn.gold:hover{background:var(--ink);border-color:var(--ink)}
+.btn.gold:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--sage)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent}
+.btn.small{padding:9px 16px;font-size:15px}
+.btn.big{padding:18px 34px;font-size:22px}
+.btn[disabled]{opacity:.3;cursor:not-allowed;box-shadow:none}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=number]{background:var(--black);color:var(--ink);border:1px solid var(--gold);
+  padding:14px 16px;font-size:19px;font-weight:600;min-height:56px;width:100%}
+input::placeholder{color:var(--sage)}
+label.f{display:block;font-weight:800;margin:0 0 8px;letter-spacing:.04em}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:transparent;color:var(--ink);border:1px solid var(--sage);padding:9px 14px;font-weight:700;min-height:46px}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.chip.on{background:var(--red);color:var(--ink);border-color:var(--red)}
+.chip[disabled]{opacity:.3;cursor:not-allowed}
+.big-readout{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(36px,6vw,64px);font-weight:600;line-height:1.05}
+.kicker{letter-spacing:.22em;font-size:12px;font-weight:800;color:var(--gold)}
+.note{color:var(--sage);font-size:16px;font-weight:600;line-height:1.5}
+
+/* scoreboard ledger */
+.score-add{display:flex;gap:14px;flex-wrap:wrap;max-width:640px}
+.score-add input{flex:1;min-width:190px}
+#scoreList{margin-top:26px;border-top:2px solid var(--gold);max-width:860px}
+.score-row{display:grid;grid-template-columns:1fr auto auto auto auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--gold)}
+.score-row .who{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(26px,3.4vw,36px);font-weight:600;overflow-wrap:anywhere}
+.score-row.leader .who{color:var(--red)}
+.score-row .who .crown{color:var(--gold);font-style:normal}
+.score-row .pts{font-family:VT323,monospace;font-size:36px;min-width:56px;text-align:right;color:var(--gold)}
+.score-row button{width:48px;height:48px;font-size:21px;font-weight:800;background:transparent;color:var(--ink);border:1px solid var(--sage)}
+.score-row button:hover{border-color:var(--ink)}
+.score-row button.del{color:var(--red);font-size:17px}
+.score-empty{padding:16px 2px;color:var(--sage);font-weight:600}
+
+/* booth */
+.booth-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.65fr);gap:clamp(20px,4vw,52px);align-items:start}
+.stage{position:relative;background:var(--black);border:3px solid var(--gold);aspect-ratio:7/5;overflow:hidden}
+.stage video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.stage-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+#poseBar{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:var(--ink);padding:14px 18px;
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(24px,3.4vw,36px);font-weight:600;line-height:1.1}
+#countOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:VT323,monospace;font-size:clamp(140px,24vw,280px);color:var(--ink);pointer-events:none;text-shadow:8px 8px 0 var(--red)}
+.shot-dots{display:flex;gap:10px;margin:18px 0}
+.shot-dots span{width:40px;height:40px;border:2px solid var(--sage);display:grid;place-items:center;font-family:VT323,monospace;font-size:24px}
+.shot-dots span.done{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.shot-dots span.now{background:var(--red);color:var(--ink);border-color:var(--red)}
+.frame-row{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 20px}
+.frame-swatch{width:60px;height:84px;border:2px solid var(--sage);padding:6px;display:flex;flex-direction:column;gap:4px;background:transparent}
+.frame-swatch i{display:block;flex:1;background:rgba(143,169,152,.4)}
+.frame-swatch.on{border-color:var(--gold);box-shadow:4px 4px 0 var(--red)}
+.frame-name{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:28px}
+.strip-col{display:flex;flex-direction:column;align-items:center;gap:18px}
+#stripCanvas{width:min(260px,66vw);height:auto;border:3px solid var(--ink);background:#F5F2EB}
+.cam-error{border:2px solid var(--red);background:var(--black);padding:18px;margin-top:18px;font-weight:600;line-height:1.5}
+.cam-error .btn-row{margin-top:14px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.sticker-row{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.cam-first{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 28px}
+.cam-hero{flex:2 1 300px;padding:24px 30px;font-size:clamp(24px,4vw,36px);letter-spacing:.03em}
+.cam-hero2{flex:1 1 180px;padding:24px 26px;font-size:clamp(18px,3vw,24px)}
+
+/* number */
+.num-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.35fr);gap:clamp(20px,4vw,52px);align-items:start}
+.secret-box{background:var(--black);border:3px solid var(--gold);padding:28px;text-align:left}
+#secretDisplay{font-family:VT323,monospace;font-size:clamp(120px,17vw,220px);line-height:.9;color:var(--gold)}
+.range-line{font-family:VT323,monospace;font-size:clamp(34px,4.5vw,48px);margin-top:6px}
+.range-line b{color:var(--ink)}
+.qcount{color:var(--sage);font-weight:700;letter-spacing:.16em;font-size:13px;margin-top:8px}
+.qcount b{color:var(--red);font-family:VT323,monospace;font-size:28px;letter-spacing:0}
+.ask-row{display:grid;grid-template-columns:1fr auto;gap:14px;margin:12px 0 24px}
+#numLog{border-top:2px solid var(--gold)}
+#numLog div{padding:10px 2px;border-bottom:1px solid var(--gold);font-weight:600;display:flex;justify-content:space-between;gap:14px}
+#numLog .ans-yes{color:var(--gold);font-weight:800}
+#numLog .ans-no{color:var(--red);font-weight:800}
+
+/* ranking */
+.rank-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+#rankCats{max-height:196px;overflow-y:auto;overflow-x:hidden;background:var(--bg);border:1px solid var(--gold);padding:12px;position:relative;z-index:3}
+#rankItem{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(48px,7.5vw,92px);font-weight:600;line-height:1;overflow-wrap:anywhere;margin:12px 0}
+.rank-slot{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;width:100%;text-align:left;
+  background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--gold);padding:14px 6px;min-height:76px}
+.rank-slot:first-child{border-top:2px solid var(--gold)}
+.rank-slot .r{font-family:VT323,monospace;font-size:38px;color:var(--gold)}
+.rank-slot .v{font-size:clamp(20px,3vw,27px);font-weight:800;overflow-wrap:anywhere}
+.rank-slot.empty:hover{background:var(--red)}
+.rank-slot.empty:hover .r{color:var(--ink)}
+.rank-slot.filled{background:var(--bg2)}
+section.alt .rank-slot.filled{background:var(--bg)}
+.rank-slot .hint{color:var(--sage);font-weight:600}
+
+/* pass */
+.pass-stage{padding:clamp(8px,3vw,20px) 0}
+#passPrompt{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(48px,8.5vw,110px);font-weight:600;line-height:1;max-width:13em;margin:18px 0 8px;overflow-wrap:anywhere}
+#passGloss{color:var(--sage);font-size:clamp(17px,2.6vw,23px);font-weight:600;margin:0;max-width:32em}
+.timer-track{height:14px;border:2px solid var(--gold);background:var(--black);max-width:760px;margin:34px 0 14px;overflow:hidden}
+#timerFill{height:100%;background:var(--gold);width:100%}
+#timerFill.low{background:var(--red)}
+#passClock{font-family:VT323,monospace;font-size:clamp(72px,11vw,140px);line-height:.9}
+.caught{color:var(--red)}
+
+/* song */
+.song-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,52px);align-items:start}
+#songEmoji{font-size:clamp(64px,11vw,132px);line-height:1.25;letter-spacing:.04em;overflow-wrap:anywhere}
+#songOptions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.song-opt{text-align:left;background:var(--black);color:var(--ink);border:2px solid var(--sage);
+  padding:20px;font-size:clamp(19px,2.6vw,25px);font-weight:800;min-height:96px}
+.song-opt:hover{border-color:var(--gold);color:var(--gold)}
+.song-opt.right{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.song-opt.wrong{background:var(--red);color:var(--ink);border-color:var(--red)}
+.song-meta{display:flex;gap:44px;flex-wrap:wrap;margin-bottom:24px;border-top:2px solid var(--gold);border-bottom:1px solid var(--gold);padding:12px 2px}
+.song-meta .m{letter-spacing:.18em;font-size:11px;font-weight:800;color:var(--sage)}
+.song-meta .m b{display:block;font-family:VT323,monospace;font-size:48px;font-weight:400;color:var(--gold);letter-spacing:0;line-height:1}
+
+/* truths */
+.truth-form{display:grid;gap:18px;max-width:880px}
+.lie-pick{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vote-card{background:var(--black);color:var(--ink);border:2px solid var(--sage);padding:24px;text-align:left;
+  min-height:200px;display:flex;flex-direction:column;gap:16px;width:100%}
+.vote-card:hover{border-color:var(--gold)}
+.vote-card .t{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(26px,3.4vw,38px);font-weight:600;line-height:1.12;overflow-wrap:anywhere;flex:1}
+.vote-card .votes{font-family:VT323,monospace;color:var(--gold);font-size:28px}
+.vote-card.is-lie{background:var(--red);border-color:var(--red)}
+.vote-card.is-true{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.vote-card.is-true .votes{color:var(--black)}
+.vote-card .tag{font-weight:800;letter-spacing:.14em;font-size:13px}
+
+/* external ledger */
+.ext-links{border-top:2px solid var(--gold)}
+.ext-links a{min-height:64px}
+.ext-links .name{font-size:clamp(28px,4vw,42px)}
+
+footer{padding:clamp(44px,8vw,90px) clamp(14px,4vw,44px) 60px;background:var(--bg2);border-top:2px solid var(--gold)}
+footer .huge{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(60px,11vw,150px);font-weight:600;line-height:.92;margin:0 0 32px}
+footer .huge em{color:var(--red)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .tree-wrap{order:-1;justify-content:flex-start;margin-left:0}
+  #tree{width:min(300px,62vw)}
+  .hero h1{font-size:clamp(66px,19vw,110px)}
+  .booth-grid,.num-grid,.rank-grid,.song-grid{grid-template-columns:1fr}
+  .vote-grid{grid-template-columns:1fr}
+  #songOptions{grid-template-columns:1fr}
+  .song-opt{min-height:72px}
+  .menu a{grid-template-columns:48px 1fr;min-height:68px}
+  .menu .tag{display:none}
+  .ask-row{grid-template-columns:1fr}
+  .topbar .date{display:none}
+  .topbar{gap:12px}
+}
+@media (max-width:560px){
+  .topbar{padding:6px 12px;gap:9px}
+  .brand{font-size:11px}
+  .tgl{font-size:12px}
+  .ext-btn{padding:9px 12px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bulb{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="dot"></span>SECRET SANTA AMBOI</a>
+  <span class="date">25.12.2026</span>
+  <span class="spacer"></span>
+  <button class="tgl" id="bgmToggle" type="button" aria-pressed="false">♫ BGM OFF</button>
+  <span class="bgm-fallback hidden" id="bgmFallback"><span data-en="bgm.mp3 missing." data-id="bgm.mp3 nggak ada.">bgm.mp3 nggak ada.</span> <a href="https://www.youtube.com/watch?v=Dvmn4istSNQ" target="_blank" rel="noopener">YouTube ↗</a></span>
+  <audio id="bgmAudio" loop preload="metadata"></audio>
+  <button class="tgl on" id="snowToggle" type="button" aria-pressed="true">SNOW ON</button>
+  <button class="tgl on" id="sfxToggle" type="button" aria-pressed="true">SFX ON</button>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="langId" type="button">ID</button>
+    <button id="langEn" type="button">EN</button>
+  </div>
+  <a class="ext-btn" href="https://krillion.io" target="_blank" rel="noopener">Krillion ↗</a>
+</header>
+<div id="lights" aria-hidden="true"></div>
+
+<main id="top">
+  <div class="hero">
+    <div>
+      <p class="when">JUMAT · 25.12.2026</p>
+      <h1>Secret Santa<em>Amboi</em></h1>
+    </div>
+    <div class="tree-wrap">
+      <canvas id="tree" width="330" height="430" role="img" aria-label="Christmas tree"></canvas>
+    </div>
+  </div>
+
+  <nav class="menu" aria-label="Sections">
+    <a href="#booth"><span class="num">01</span><span class="name">Photobooth</span><span class="tag">4 shots</span></a>
+    <a href="#number"><span class="num">02</span><span class="name">Guess The Number</span><span class="tag">1–100</span></a>
+    <a href="#ranking"><span class="num">03</span><span class="name">Blind Ranking</span><span class="tag">1–5, blind</span></a>
+    <a href="#pass"><span class="num">04</span><span class="name">Pass The Phone</span><span class="tag">timer</span></a>
+    <a href="#song"><span class="num">05</span><span class="name" data-en="Guess The Song" data-id="Tebak Lagu">Tebak Lagu</span><span class="tag">50</span></a>
+    <a href="#truths"><span class="num">06</span><span class="name">Two Truths One Lie</span><span class="tag">vote</span></a>
+    <a href="#links"><span class="num">07</span><span class="name" data-en="Play outside" data-id="Main di luar">Main di luar</span><span class="tag">8 link ↗</span></a>
+    <a class="ext" href="https://krillion.io" target="_blank" rel="noopener"><span class="num">↗</span><span class="name">Krillion</span><span class="tag">krillion.io</span></a>
+  </nav>
+
+  <section class="game" id="score">
+    <div class="sec-head"><span class="num">00</span><h2 data-en="Scoreboard" data-id="Skor">Skor</h2></div>
+    <p class="how" data-en="<b>+1</b> / win" data-id="<b>+1</b> / menang"><b>+1</b> / menang</p>
+    <form class="score-add" id="scoreForm">
+      <input type="text" id="scoreName" maxlength="24" autocomplete="off" data-en-ph="Name…" data-id-ph="Nama…" placeholder="Nama…">
+      <button class="btn green" type="submit" data-en="Add" data-id="Tambah">Tambah</button>
+    </form>
+    <div id="scoreList"></div>
+  </section>
+
+  <section class="game alt" id="booth">
+    <div class="sec-head"><span class="num">01</span><h2>Photobooth</h2></div>
+    <p class="how" data-en="<b>4 shots</b> · PNG" data-id="<b>4 jepretan</b> · PNG"><b>4 jepretan</b> · PNG</p>
+    <div class="cam-first">
+      <button class="btn red cam-hero" id="camBtnTop" type="button" data-en="▶ TRY CAMERA" data-id="▶ COBA KAMERA">▶ COBA KAMERA</button>
+      <button class="btn gold cam-hero2" id="uploadBtnTop" type="button" data-en="Upload photos" data-id="Upload foto">Upload foto</button>
+    </div>
+    <div class="booth-grid">
+      <div>
+        <div class="stage" id="stage">
+          <video id="cam" autoplay playsinline muted class="hidden"></video>
+          <div class="stage-empty" id="stageEmpty">
+            <button class="btn red big" id="camBtn" type="button" data-en="▶ Try camera" data-id="▶ Coba kamera">▶ Coba kamera</button>
+          </div>
+          <div id="poseBar" class="hidden"></div>
+          <div id="countOverlay" class="hidden"></div>
+        </div>
+        <div class="shot-dots" id="shotDots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        <div class="btn-row">
+          <button class="btn red" id="shootBtn" type="button" disabled data-en="Start 4 shots" data-id="Mulai 4 jepretan">Mulai 4 jepretan</button>
+          <button class="btn ghost" id="uploadBtn" type="button" data-en="Upload photos" data-id="Upload foto">Upload foto</button>
+          <input type="file" id="uploadInput" accept="image/*" multiple hidden>
+          <button class="btn ghost small hidden" id="camOffBtn" type="button" data-en="Camera off" data-id="Matikan">Matikan</button>
+        </div>
+        <div class="cam-error hidden" id="camError" role="alert">
+          <div id="camErrorText"></div>
+          <div class="btn-row">
+            <button class="btn red" id="camRetry" type="button" data-en="↻ Retry" data-id="↻ Coba lagi">↻ Coba lagi</button>
+            <button class="btn gold" id="uploadBtnErr" type="button" data-en="Upload photos" data-id="Upload foto">Upload foto</button>
+          </div>
+        </div>
+      </div>
+      <div class="strip-col">
+        <div>
+          <div class="frame-name" id="frameName"></div>
+          <div class="frame-row" id="frameRow" role="group" aria-label="Frame"></div>
+        </div>
+        <canvas id="stripCanvas" width="640" height="1980" aria-label="Photo strip"></canvas>
+        <div class="sticker-row" id="stickerRow">
+          <button class="chip on" type="button" data-sticker="star">★</button>
+          <button class="chip on" type="button" data-sticker="tree">▲</button>
+          <button class="chip" type="button" data-sticker="snow">✳</button>
+          <button class="chip" type="button" data-sticker="gift">■</button>
+        </div>
+        <button class="btn gold" id="downloadBtn" type="button" disabled>Download PNG</button>
+        <button class="btn ghost small hidden" id="retakeBtn" type="button" data-en="Retake" data-id="Ulang">Ulang</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="game" id="number">
+    <div class="sec-head"><span class="num">02</span><h2>Guess The Number</h2></div>
+    <p class="how" data-en="<b>1–100</b> · yes/no" data-id="<b>1–100</b> · ya/tidak"><b>1–100</b> · ya/tidak</p>
+    <div class="num-grid">
+      <div class="secret-box">
+        <div class="kicker" data-en="SECRET" data-id="RAHASIA">RAHASIA</div>
+        <div id="secretDisplay">?</div>
+        <div class="range-line" id="rangeLine"></div>
+        <div class="qcount" id="qCount"></div>
+        <div class="btn-row" style="justify-content:center;margin-top:18px">
+          <button class="btn ghost small" id="peekBtn" type="button" data-en="Hold: peek" data-id="Tahan: intip">Tahan: intip</button>
+          <button class="btn red small" id="newNumBtn" type="button" data-en="New" data-id="Baru">Baru</button>
+          <button class="btn ghost small" id="revealNumBtn" type="button" data-en="Reveal" data-id="Buka">Buka</button>
+        </div>
+        <div id="numVerdict" class="big-readout" style="margin-top:16px" aria-live="polite"></div>
+      </div>
+      <div>
+        <label class="f" for="higherInput" data-en="Higher than…?" data-id="Lebih besar dari…?">Lebih besar dari…?</label>
+        <div class="ask-row">
+          <input type="number" id="higherInput" min="1" max="99" inputmode="numeric" placeholder="50">
+          <button class="btn" id="higherBtn" type="button" data-en="Ask" data-id="Tanya">Tanya</button>
+        </div>
+        <div class="chip-row" id="propChips"></div>
+        <label class="f" for="guessInput" style="margin-top:24px" data-en="Guess" data-id="Tebak">Tebak</label>
+        <div class="ask-row">
+          <input type="number" id="guessInput" min="1" max="100" inputmode="numeric" placeholder="1–100">
+          <button class="btn green" id="guessBtn" type="button" data-en="Guess!" data-id="Tebak!">Tebak!</button>
+        </div>
+        <div id="numLog" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="game alt" id="ranking">
+    <div class="sec-head"><span class="num">03</span><h2>Blind Ranking</h2></div>
+    <p class="how" data-en="Rank <b>1–5</b> · blind" data-id="Rank <b>1–5</b> · blind">Rank <b>1–5</b> · blind</p>
+    <div class="chip-row" id="rankCats" style="margin-bottom:28px"></div>
+    <div class="rank-grid">
+      <div>
+        <div class="kicker" id="rankProgress"></div>
+        <div id="rankItem" aria-live="polite"></div>
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn ghost small" id="rankUndo" type="button">Undo</button>
+          <button class="btn red small" id="rankRestart" type="button" data-en="Restart" data-id="Ulang">Ulang</button>
+          <button class="btn gold small" id="rankRandom" type="button" data-en="Random topic" data-id="Topik acak">Topik acak</button>
+        </div>
+        <div id="rankVerdict" class="big-readout" style="margin-top:20px" aria-live="polite"></div>
+      </div>
+      <div id="rankSlots"></div>
+    </div>
+  </section>
+
+  <section class="game" id="pass">
+    <div class="sec-head"><span class="num">04</span><h2>Pass The Phone</h2></div>
+    <div class="pass-stage">
+      <div class="kicker" data-en="PASS TO SOMEONE WHO…" data-id="OPER KE ORANG YANG…">OPER KE ORANG YANG…</div>
+      <div id="passPrompt" aria-live="polite"></div>
+      <p id="passGloss"></p>
+      <div class="timer-track" aria-hidden="true"><div id="timerFill"></div></div>
+      <div id="passClock">--</div>
+      <div class="chip-row" style="justify-content:center;margin:20px 0" id="passDurations">
+        <button class="chip" type="button" data-dur="10">10s</button>
+        <button class="chip on" type="button" data-dur="20">20s</button>
+        <button class="chip" type="button" data-dur="30">30s</button>
+        <button class="chip" type="button" data-dur="45">45s</button>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn red" id="passStart" type="button" data-en="Start" data-id="Mulai">Mulai</button>
+        <button class="btn ghost" id="passNext" type="button" data-en="Next" data-id="Berikutnya">Berikutnya</button>
+        <button class="btn ghost" id="passPause" type="button">Pause</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="game alt" id="song">
+    <div class="sec-head"><span class="num">05</span><h2 data-en="Guess The Song" data-id="Tebak Lagu">Tebak Lagu</h2></div>
+    <p class="how" data-en="<b>50</b> · clue <b>−30</b>" data-id="<b>50 ronde</b> · clue <b>−30</b>"><b>50 ronde</b> · clue <b>−30</b></p>
+    <div class="song-meta">
+      <div class="m"><span data-en="ROUND" data-id="RONDE">RONDE</span><b id="songRound">–/50</b></div>
+      <div class="m"><span data-en="SCORE" data-id="SKOR">SKOR</span><b id="songScore">0</b></div>
+      <div class="m">STREAK<b id="songStreak">0</b></div>
+    </div>
+    <div class="song-grid">
+      <div>
+        <div id="songEmoji" aria-live="polite"></div>
+        <p class="note hidden" id="songHint"></p>
+        <div class="btn-row" style="margin-top:16px">
+          <button class="btn ghost small" id="songSkipBtn" type="button">Skip</button>
+          <button class="btn ghost small" id="songHintBtn" type="button" data-en="Hint −30" data-id="Clue −30">Clue −30</button>
+          <button class="btn red small hidden" id="songNext" type="button"></button>
+          <button class="btn green small hidden" id="songRestart" type="button" data-en="Again" data-id="Lagi">Lagi</button>
+        </div>
+        <div id="songVerdict" class="big-readout" style="margin-top:18px" aria-live="polite"></div>
+      </div>
+      <div id="songOptions"></div>
+    </div>
+  </section>
+
+  <section class="game" id="truths">
+    <div class="sec-head"><span class="num">06</span><h2>Two Truths One Lie</h2></div>
+    <p class="how" data-en="<b>3</b> · 1 lie" data-id="<b>3</b> · 1 bohong"><b>3</b> · 1 bohong</p>
+    <form class="truth-form" id="truthForm">
+      <div><label class="f" for="truth1">1</label><input type="text" id="truth1" maxlength="140" autocomplete="off"></div>
+      <div><label class="f" for="truth2">2</label><input type="text" id="truth2" maxlength="140" autocomplete="off"></div>
+      <div><label class="f" for="truth3">3</label><input type="text" id="truth3" maxlength="140" autocomplete="off"></div>
+      <div class="lie-pick">
+        <span style="font-weight:800" data-en="Lie:" data-id="Bohong:">Bohong:</span>
+        <button class="chip lie-chip" type="button" data-lie="0">1</button>
+        <button class="chip lie-chip" type="button" data-lie="1">2</button>
+        <button class="chip lie-chip" type="button" data-lie="2">3</button>
+      </div>
+      <p class="note hidden" id="truthError" role="alert" style="color:var(--red)"></p>
+      <div class="btn-row">
+        <button class="btn red" type="submit" data-en="Lock" data-id="Kunci">Kunci</button>
+        <button class="btn ghost" type="button" id="truthExample" data-en="Example" data-id="Contoh">Contoh</button>
+      </div>
+    </form>
+    <div id="truthVote" class="hidden">
+      <div class="kicker" style="margin-bottom:16px" data-en="TAP = VOTE" data-id="TAP = VOTE">TAP = VOTE</div>
+      <div class="vote-grid" id="voteGrid"></div>
+      <div class="btn-row" style="margin-top:24px">
+        <button class="btn gold" id="truthReveal" type="button">Reveal</button>
+        <button class="btn ghost" id="truthReset" type="button" data-en="New" data-id="Baru">Baru</button>
+      </div>
+      <div id="truthVerdict" class="big-readout" style="margin-top:20px" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="game alt" id="links">
+    <div class="sec-head"><span class="num">07</span><h2 data-en="Play outside" data-id="Main di luar">Main di luar</h2></div>
+    <p class="how" data-en="Rare answers · <b>8 games</b>" data-id="Jawaban langka · <b>8 game</b>">Jawaban langka · <b>8 game</b></p>
+    <nav class="menu ext-links" aria-label="External games">
+      <a href="https://krillion.io" target="_blank" rel="noopener"><span class="num">↗</span><span class="name">Krillion</span><span class="tag" data-en="rare answers sink deeper" data-id="jawaban langka makin dalam">jawaban langka makin dalam</span></a>
+      <a href="https://krillion.io/party" target="_blank" rel="noopener"><span class="num">↗</span><span class="name">Puffer Party</span><span class="tag" data-en="multiplayer, pass before pop" data-id="multiplayer, oper sebelum meledak">multiplayer, oper sebelum meledak</span></a>
+      <a href="https://chainle.io" target="_blank" rel="noopener"><span class="num">↗</span><span class="name">Chainle</span><span class="tag" data-en="one word links clues" data-id="satu kata nyambungin clue">satu kata nyambungin clue</span></a>
+      <a href="https://crowdict.com" target="_blank" rel="noopener"><span class="num">↗</span><span class="name">Crowdict</span><span class="tag" data-en="most common answer wins" data-id="jawaban terpasaran menang">jawaban terpasaran menang</span></a>
+      <a href="https://contexto.me" target="_blank" rel="noopener"><span class="num">↗</span><span class="name">Contexto</span><span class="tag" data-en="guess word by meaning" data-id="tebak kata dari makna">tebak kata dari makna</span></a>
+      <a href="https://cosmillion.com" target="_blank" rel="noopener"><span class="num">↗</span><span class="name">Cosmillion</span><span class="tag" data-en="rare answers, space launch" data-id="jawaban langka, roket luar angkasa">jawaban langka, roket luar angkasa</span></a>
+      <a href="https://kabloom.io" target="_blank" rel="noopener"><span class="num">↗</span><span class="name">Kabloom</span><span class="tag" data-en="themed, no repeats" data-id="tema, nggak boleh ngulang">tema, nggak boleh ngulang</span></a>
+      <a href="https://jklm.fun" target="_blank" rel="noopener"><span class="num">↗</span><span class="name">BombParty</span><span class="tag" data-en="live multiplayer pressure" data-id="multiplayer live, tekanan waktu">multiplayer live, tekanan waktu</span></a>
+    </nav>
+  </section>
+
+  <footer>
+    <p class="huge">Merry <em>Amboi</em><br>Christmas.</p>
+    <div class="btn-row">
+      <a class="btn gold" href="https://krillion.io" target="_blank" rel="noopener">Krillion ↗</a>
+      <a class="btn ghost" href="#booth">Photobooth</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+"use strict";
+var lang="id";
+var reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+/* audio core */
+var sfxOn=true,audioCtx=null;
+function ac(){
+  if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq,dur,type,delay,vol,dest){
+  var ctx=ac();if(!ctx)return;
+  var t=ctx.currentTime+(delay||0);
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.05,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.15));
+  o.connect(g);g.connect(dest||ctx.destination);
+  o.start(t);o.stop(t+(dur||0.15)+0.05);
+}
+function beep(f,d,delay){if(sfxOn)tone(f,d||0.12,"square",delay||0,0.035);}
+function sfxClick(){beep(660,0.07);}
+function sfxGood(){[523,659,784,1047].forEach(function(f,i){beep(f,0.14,i*0.09);});}
+function sfxBad(){if(sfxOn){tone(160,0.28,"sawtooth",0,0.04);tone(120,0.32,"sawtooth",0.1,0.04);}}
+function sfxShutter(){beep(1200,0.05);beep(500,0.08,0.07);}
+function sfxAlarm(){[880,880,1175,880].forEach(function(f,i){beep(f,0.16,i*0.17);});}
+$("sfxToggle").addEventListener("click",function(){
+  sfxOn=!sfxOn;this.textContent=sfxOn?"SFX ON":"SFX OFF";
+  this.classList.toggle("on",sfxOn);this.setAttribute("aria-pressed",String(sfxOn));
+  if(sfxOn)sfxClick();
+});
+
+/* bgm: local bgm.mp3 beside this file, tap to play/pause */
+(function bgm(){
+  var btn=$("bgmToggle"),audio=$("bgmAudio"),fallback=$("bgmFallback");
+  audio.volume=0.3;
+  function sync(){
+    var playing=!audio.paused&&!audio.ended;
+    btn.textContent=playing?"♫ BGM ON":"♫ BGM OFF";
+    btn.classList.toggle("on",playing);
+    btn.setAttribute("aria-pressed",String(playing));
+  }
+  function missing(){
+    fallback.classList.remove("hidden");
+    sync();
+  }
+  audio.addEventListener("playing",function(){fallback.classList.add("hidden");sync();});
+  audio.addEventListener("pause",sync);
+  audio.addEventListener("error",missing,true);
+  audio.src="bgm.mp3";
+  audio.load();
+  if(audio.error||audio.networkState===3)missing();
+  btn.addEventListener("click",function(){
+    if(!audio.paused){audio.pause();return;}
+    audio.volume=0.3;
+    if(audio.error)audio.load();
+    var p=audio.play();
+    if(p&&p.catch)p.catch(function(){missing();});
+  });
+  sync();
+})();
+
+/* confetti: brief, small */
+function confettiBurst(){
+  if(reducedMotion)return;
+  var box=$("confetti"),colors=["#c1271f","#d9a441","#2e7d4f","#f3ead8"];
+  for(var i=0;i<18;i++){
+    var bit=document.createElement("div");bit.className="confetti-bit";
+    var s=5+Math.floor(Math.random()*6);
+    bit.style.width=s+"px";bit.style.height=s+"px";
+    bit.style.left=(Math.random()*100)+"vw";bit.style.background=pick(colors);
+    box.appendChild(bit);
+    var a=bit.animate([
+      {transform:"translate(0,0) rotate(0deg)",opacity:1},
+      {transform:"translate("+((Math.random()-0.5)*180)+"px,"+(window.innerHeight+60)+"px) rotate("+(Math.random()*420-210)+"deg)",opacity:.9}
+    ],{duration:1400+Math.random()*1000,easing:"cubic-bezier(.2,.7,.4,1)"});
+    (function(el,an){an.onfinish=function(){el.remove();};})(bit,a);
+  }
+}
+
+/* snow: dense pixel, first-build energy, behind content */
+var snowOn=true;
+(function snow(){
+  var cv=$("snow"),ctx=cv.getContext("2d"),W=0,H=0,flakes=[],tick=0;
+  function resize(){
+    W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;
+    var m=W<640?0.5:1;
+    var layers=[
+      {n:Math.round(150*m),size:2,speed:0.35,alpha:0.35},
+      {n:Math.round(70*m),size:3,speed:0.7,alpha:0.6},
+      {n:Math.round(34*m),size:4,speed:1.15,alpha:0.95}
+    ];
+    flakes=[];
+    layers.forEach(function(L,li){
+      for(var i=0;i<L.n;i++)flakes.push({
+        x:Math.random()*W,y:Math.random()*H,size:L.size,layer:li,
+        speed:L.speed*(0.7+Math.random()*0.7),
+        drift:(Math.random()-0.5)*0.5,
+        sway:Math.random()*Math.PI*2,swaySpeed:0.008+Math.random()*0.014,
+        alpha:L.alpha*(0.7+Math.random()*0.3),
+        gold:Math.random()<0.05,
+        plus:li===2&&Math.random()<0.55
+      });
+    });
+  }
+  resize();window.addEventListener("resize",resize);
+  function frame(){
+    tick++;
+    ctx.clearRect(0,0,W,H);
+    if(snowOn){
+      for(var i=0;i<flakes.length;i++){
+        var f=flakes[i];
+        /* jagged pixel motion: foreground every frame, back layers step */
+        if(f.layer===0&&tick%3!==0){/* hold */}
+        else{
+          f.y+=f.speed*(f.layer===0?3:f.layer===1?1.6:1);
+          f.sway+=f.swaySpeed*(f.layer===0?3:1);
+          f.x+=f.drift+Math.sin(f.sway)*(0.25+f.layer*0.3);
+        }
+        if(f.y>H+10){f.y=-10;f.x=Math.random()*W;}
+        if(f.x>W+10)f.x=-10;if(f.x<-10)f.x=W+10;
+        var px=Math.round(f.x),py=Math.round(f.y);
+        ctx.globalAlpha=f.alpha;
+        ctx.fillStyle=f.gold?"#C5A059":"#F5F2EB";
+        if(f.plus){
+          var u=f.size;
+          ctx.fillRect(px,py-u,u,u);ctx.fillRect(px,py+u,u,u);
+          ctx.fillRect(px-u,py,u,u);ctx.fillRect(px+u,py,u,u);
+          ctx.fillRect(px,py,u,u);
+        }else{
+          ctx.fillRect(px,py,f.size,f.size);
+        }
+      }
+      ctx.globalAlpha=1;
+    }
+    if(!reducedMotion)requestAnimationFrame(frame);
+  }
+  frame();
+  $("snowToggle").addEventListener("click",function(){
+    snowOn=!snowOn;
+    this.textContent=snowOn?"SNOW ON":"SNOW OFF";
+    this.classList.toggle("on",snowOn);
+    this.setAttribute("aria-pressed",String(snowOn));
+    if(!snowOn)ctx.clearRect(0,0,W,H);
+  });
+})();
+
+/* string lights: hairline, square bulbs */
+(function lights(){
+  var colors=["#9E2A2B","#C5A059","#F5F2EB","#8FA998"];
+  var n=26,bulbs="";
+  for(var i=0;i<n;i++){
+    var bx=((i+0.5)/n)*1000,drop=6+((i*7)%3)*5;
+    bulbs+='<rect x="'+(bx-1)+'" y="2" width="2" height="'+drop+'" fill="#8FA998"/>'+
+      '<rect class="bulb" x="'+(bx-3.5)+'" y="'+(2+drop)+'" width="7" height="7" fill="'+colors[i%4]+'" style="animation-delay:'+(i*0.17)+'s"/>';
+  }
+  $("lights").innerHTML='<svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true">'+
+    '<rect x="0" y="0" width="1000" height="2" fill="#C5A059"/>'+bulbs+"</svg>";
+})();
+
+/* wreath */
+(function wreath(){
+  var leaves="",berries="",cx=60,cy=60;
+  for(var i=0;i<36;i++){
+    var a=i/36*Math.PI*2,x=cx+Math.cos(a)*42,y=cy+Math.sin(a)*42;
+    leaves+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="13" ry="6" fill="'+(i%2?"#1d5c38":"#2e7d4f")+
+      '" transform="rotate('+((a*180/Math.PI)+50).toFixed(0)+" "+x.toFixed(1)+" "+y.toFixed(1)+')"/>';
+    if(i%4===0)berries+='<circle cx="'+(cx+Math.cos(a)*42).toFixed(1)+'" cy="'+(cy+Math.sin(a)*42).toFixed(1)+'" r="4" fill="#c1271f"/>';
+    if(i%9===4)berries+='<circle cx="'+(cx+Math.cos(a+0.2)*42).toFixed(1)+'" cy="'+(cy+Math.sin(a+0.2)*42).toFixed(1)+'" r="3" fill="#d9a441"/>';
+  }
+  if($("wreath"))$("wreath").innerHTML='<svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">'+leaves+berries+
+    '<path d="M60 104 L46 92 L52 116 Z M60 104 L74 92 L68 116 Z" fill="#c1271f"/><circle cx="60" cy="103" r="5" fill="#8f1a14"/></svg>';
+})();
+
+/* pixel tree: the one hero image */
+(function tree(){
+  var cv=$("tree"),ctx=cv.getContext("2d"),blink=0;
+  var CELL=11,COLS=30,ROWS=39;
+  cv.width=COLS*CELL;cv.height=ROWS*CELL;
+  var orns=[];
+  function halfWidth(row){
+    if(row<4)return 0;
+    var t=(row-4)/27;
+    return Math.floor(1.5+t*12.5+((row%6===5)?-1.6:0));
+  }
+  for(var i=0;i<42;i++){
+    var row=6+Math.floor(Math.random()*25),hw=halfWidth(row);
+    if(hw<2)continue;
+    orns.push({c:15+Math.round((Math.random()*2-1)*(hw-1)),r:row,
+      col:pick(["#9E2A2B","#C5A059","#F5F2EB"]),p:i%3});
+  }
+  function px(c,r,color){ctx.fillStyle=color;ctx.fillRect(c*CELL,r*CELL,CELL,CELL);}
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    /* pixel star */
+    [[15,0],[14,1],[15,1],[16,1],[13,2],[14,2],[15,2],[16,2],[17,2],[14,3],[16,3]].forEach(function(s){px(s[0],s[1],"#C5A059");});
+    /* foliage: jagged pixel tiers */
+    for(var row=4;row<=30;row++){
+      var hw=halfWidth(row);
+      for(var c=15-hw;c<=15+hw;c++){
+        var edge=(c===15-hw||c===15+hw);
+        var shade=((c*7+row*13)%5===0)?"#1C4A2C":((c+row)%7===0?"#0F2E1B":"#14351F");
+        px(c,row,edge?"#1C4A2C":shade);
+      }
+    }
+    /* gold garland diagonals */
+    for(var g=0;g<3;g++){
+      var r0=10+g*7;
+      for(var k=0;k<9;k++){
+        var rr=r0+Math.floor(k/3),cc=15-halfWidth(rr)+2+k;
+        if(cc<15+halfWidth(rr))px(cc,rr,"#C5A059");
+      }
+    }
+    orns.forEach(function(o){
+      ctx.globalAlpha=((blink+o.p)%3===0)?0.3:1;
+      px(o.c,o.r,o.col);
+    });
+    ctx.globalAlpha=1;
+    /* trunk + gifts */
+    px(14,31,"#5d3d1e");px(15,31,"#5d3d1e");px(14,32,"#5d3d1e");px(15,32,"#5d3d1e");
+    for(var a=0;a<4;a++)for(var b=0;b<3;b++)px(4+a,33+b,"#9E2A2B");
+    for(var b2=0;b2<3;b2++)px(5,33+b2,"#C5A059");
+    for(var a2=0;a2<4;a2++)px(4+a2,34,"#C5A059");
+    for(var a3=0;a3<4;a3++)for(var b3=0;b3<3;b3++)px(22+a3,33+b3,"#C5A059");
+    for(var b4=0;b4<3;b4++)px(23,33+b4,"#9E2A2B");
+    for(var a4=0;a4<3;a4++)for(var b5=0;b5<2;b5++)px(11+a4,34+b5,"#F5F2EB");
+    for(var a5=0;a5<2;a5++)px(12,34+a5,"#9E2A2B");
+    /* snow ground */
+    for(var x=1;x<COLS-1;x+=2)px(x,37,"#F5F2EB");
+    for(var x2=2;x2<COLS-1;x2+=3)px(x2,38,"#8FA998");
+  }
+  draw();
+  if(!reducedMotion)setInterval(function(){blink++;draw();},900);
+})();
+
+/* language */
+function applyLang(next){
+  lang=next;
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-en]").forEach(function(el){
+    if(el.dataset[lang]!=null)el.innerHTML=el.dataset[lang];
+  });
+  document.querySelectorAll("[data-en-ph]").forEach(function(el){
+    el.placeholder=lang==="id"?el.dataset.idPh:el.dataset.enPh;
+  });
+  $("langId").classList.toggle("on",lang==="id");
+  $("langEn").classList.toggle("on",lang==="en");
+  renderScore();renderBoothChrome();renderNumber();renderRanking();renderPassText();renderSongMeta();renderTruthVote();
+}
+$("langId").addEventListener("click",function(){applyLang("id");sfxClick();});
+$("langEn").addEventListener("click",function(){applyLang("en");sfxClick();});
+
+/* scoreboard */
+var players=[];
+function renderScore(){
+  var box=$("scoreList");
+  if(!players.length){box.innerHTML='<div class="score-empty">—</div>';return;}
+  var max=Math.max.apply(null,players.map(function(p){return p.pts;}));
+  box.innerHTML=players.map(function(p,i){
+    var crown=(max>0&&p.pts===max)?' <span class="crown">★</span>':"";
+    return '<div class="score-row'+((max>0&&p.pts===max)?' leader':'')+'"><span class="who">'+esc(p.name)+crown+'</span><span class="pts">'+p.pts+'</span>'+
+      '<button type="button" data-act="minus" data-i="'+i+'" aria-label="-1">−</button>'+
+      '<button type="button" data-act="plus" data-i="'+i+'" aria-label="+1">+</button>'+
+      '<button type="button" class="del" data-act="del" data-i="'+i+'" aria-label="Remove">✕</button></div>';
+  }).join("");
+}
+$("scoreForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("scoreName").value.trim();if(!name)return;
+  players.push({name:name,pts:0});$("scoreName").value="";
+  renderScore();sfxGood();
+});
+$("scoreList").addEventListener("click",function(e){
+  var btn=e.target.closest("button");if(!btn)return;
+  var i=Number(btn.dataset.i),act=btn.dataset.act;
+  if(act==="plus"){players[i].pts++;sfxClick();}
+  if(act==="minus"){players[i].pts=Math.max(0,players[i].pts-1);sfxClick();}
+  if(act==="del"){players.splice(i,1);sfxBad();}
+  renderScore();
+});
+</script>
+
+<script>
+"use strict";
+/* photobooth */
+var POSES=[
+ {en:"Dalian freeze. Teeth chattering.",id:"Beku Dalian. Gigi gemeretuk."},
+ {en:"Mala spice just hit.",id:"Pedas mala baru nendang."},
+ {en:"Taobao package arrived.",id:"Paket Taobao dateng."},
+ {en:"Finals breakdown. Fashion.",id:"Breakdown ujian. Tetap fashion."},
+ {en:"Indomie saved you. Again.",id:"Indomie nyelametin. Lagi."},
+ {en:"KTV high note. Full send.",id:"Nada tinggi KTV. Gas."},
+ {en:"Snowball fight. Duck.",id:"Perang salju. Nunduk."},
+ {en:"Person next to you = your Santa?",id:"Orang sebelah = Santa-mu?"},
+ {en:"Album cover. No smiling.",id:"Cover album. Dilarang senyum."},
+ {en:"Caught stealing last dumpling.",id:"Ketangkep nyolong dumpling terakhir."},
+ {en:"Wind flipped your umbrella.",id:"Payung kebalik angin."},
+ {en:"Group hug. Maximum squeeze.",id:"Peluk grup. Remas maksimal."}
+];
+var FRAMES=[
+ {id:"cream",name:{en:"Cream",id:"Krim"},bg:"#f3ead8",ink:"#14251b",accent:"#c1271f",sub:"#5c6b5e"},
+ {id:"red",name:{en:"Santa Red",id:"Merah"},bg:"#a81f1c",ink:"#fff7e8",accent:"#d9a441",sub:"#ffd9a8"},
+ {id:"green",name:{en:"Pine",id:"Pinus"},bg:"#0d2a1a",ink:"#f3ead8",accent:"#d9a441",sub:"#9fc7ae"},
+ {id:"midnight",name:{en:"Midnight",id:"Malam"},bg:"#101418",ink:"#f3ead8",accent:"#c1271f",sub:"#9aa5ad"}
+];
+var frameIdx=0,photos=[],stickers={star:true,tree:true,snow:false,gift:false};
+var stream=null,shooting=false,camBusy=false;
+var PIXEL_MAPS={
+ star:{map:["...X...","...X...",".XXXXX.","XXXXXXX",".XXXXX.","..X.X..",".X...X."],colors:{X:"#d9a441"}},
+ tree:{map:["...X...","..XXX..",".XXOXX.","XXXXXXX","..XXX..",".XXOXX.","XXXXXXX","...T..."],colors:{X:"#2e7d4f",O:"#c1271f",T:"#7a4a21"}},
+ snow:{map:["X..X..X",".X.X.X.","..XXX..","XXXXXXX","..XXX..",".X.X.X.","X..X..X"],colors:{X:"#f3ead8"}},
+ gift:{map:[".X...X.","..X.X..","RRRORRR","RRRORRR","RRRORRR","RRRORRR"],colors:{X:"#d9a441",R:"#c1271f",O:"#d9a441"}}
+};
+function drawPixelMap(ctx,def,x,y,cell){
+  def.map.forEach(function(row,ry){row.split("").forEach(function(ch,rx){
+    if(ch==="."||!def.colors[ch])return;
+    ctx.fillStyle=def.colors[ch];ctx.fillRect(x+rx*cell,y+ry*cell,cell,cell);
+  });});
+}
+function drawStrip(){
+  var cv=$("stripCanvas"),ctx=cv.getContext("2d"),f=FRAMES[frameIdx],W=cv.width,H=cv.height;
+  ctx.fillStyle=f.bg;ctx.fillRect(0,0,W,H);
+  var bs=16;
+  for(var x=0;x<W;x+=bs){ctx.fillStyle=((x/bs)%2===0)?f.accent:f.ink;ctx.fillRect(x,0,bs,bs);ctx.fillRect(x,H-bs,bs,bs);}
+  for(var y=bs;y<H-bs;y+=bs){ctx.fillStyle=((y/bs)%2===0)?f.accent:f.ink;ctx.fillRect(0,y,bs,bs);ctx.fillRect(W-bs,y,bs,bs);}
+  ctx.textAlign="center";ctx.fillStyle=f.ink;
+  ctx.font='600 54px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText("Secret Santa",W/2,84);
+  ctx.fillStyle=f.accent;
+  ctx.font='italic 600 64px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText("Amboi",W/2,148);
+  var px=40,pw=560,ph=400,gap=20,py=176;
+  for(var i=0;i<4;i++){
+    var yy=py+i*(ph+gap);
+    ctx.fillStyle=f.ink;ctx.fillRect(px-5,yy-5,pw+10,ph+10);
+    var src=photos[i];
+    if(src){
+      var sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;
+      var target=pw/ph,cw,ch,cx0,cy0;
+      if(sw/sh>target){ch=sh;cw=sh*target;cx0=(sw-cw)/2;cy0=0;}
+      else{cw=sw;ch=sw/target;cx0=0;cy0=(sh-ch)/2;}
+      ctx.drawImage(src,cx0,cy0,cw,ch,px,yy,pw,ph);
+    }else{
+      ctx.fillStyle=(f.id==="cream")?"#ddd3ba":"rgba(243,234,216,0.13)";
+      ctx.fillRect(px,yy,pw,ph);
+      ctx.fillStyle=f.sub;
+      ctx.font='600 90px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(String(i+1),W/2,yy+ph/2+32);
+    }
+  }
+  var spots={star:[px+pw-78,py-14],tree:[px-16,py+(ph+gap)-30],snow:[px+pw-80,py+2*(ph+gap)-16],gift:[px-10,py+3*(ph+gap)+ph-64]};
+  Object.keys(stickers).forEach(function(k){
+    if(!stickers[k])return;
+    var s=spots[k];
+    ctx.fillStyle="rgba(3,13,7,0.85)";ctx.fillRect(s[0]+6,s[1]+6,76,76);
+    drawPixelMap(ctx,PIXEL_MAPS[k],s[0],s[1],11);
+  });
+  var fy=py+4*ph+3*gap;
+  ctx.fillStyle=f.ink;
+  ctx.font='600 40px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText("Merry Amboi Christmas",W/2,fy+56);
+  ctx.fillStyle=f.sub;ctx.font='700 20px Archivo, sans-serif';
+  ctx.fillText("2 5 . 1 2 . 2 0 2 6",W/2,fy+94);
+  $("downloadBtn").disabled=photos.length<4;
+  $("retakeBtn").classList.toggle("hidden",photos.length===0);
+}
+function renderBoothChrome(){
+  $("frameName").textContent=FRAMES[frameIdx].name[lang];
+  $("frameRow").innerHTML=FRAMES.map(function(f,i){
+    return '<button type="button" class="frame-swatch'+(i===frameIdx?" on":"")+'" data-frame="'+i+
+      '" style="background:'+f.bg+'" aria-label="'+esc(f.name[lang])+'"><i style="background:'+f.accent+'"></i><i></i><i></i><i></i></button>';
+  }).join("");
+  drawStrip();
+}
+$("frameRow").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-frame]");if(!btn)return;
+  frameIdx=Number(btn.dataset.frame);renderBoothChrome();sfxClick();
+});
+$("stickerRow").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-sticker]");if(!btn)return;
+  var k=btn.dataset.sticker;stickers[k]=!stickers[k];
+  btn.classList.toggle("on",stickers[k]);drawStrip();sfxClick();
+});
+function setDots(done,now){
+  var dots=$("shotDots").children;
+  for(var i=0;i<4;i++)dots[i].className=i<done?"done":(i===now?"now":"");
+}
+function showPose(text){var bar=$("poseBar");bar.textContent=text;bar.classList.remove("hidden");}
+
+function camFail(name){
+  var err=$("camError");
+  var msg;
+  if(name==="NotAllowedError"||name==="PermissionDeniedError")
+    msg=lang==="id"?"Ditolak. Izinkan kamera → coba lagi.":"Denied. Allow camera → retry.";
+  else if(name==="NotFoundError"||name==="OverconstrainedError")
+    msg=lang==="id"?"Kamera nggak ketemu.":"No camera found.";
+  else if(name==="NotReadableError")
+    msg=lang==="id"?"Kamera dipakai app lain.":"Camera busy in another app.";
+  else if(name==="insecure")
+    msg=lang==="id"?"Panel ini blokir kamera. Upload foto.":"This panel blocks camera. Upload photos.";
+  else
+    msg=(lang==="id"?"Kamera gagal":"Camera failed")+" ("+name+").";
+  $("camErrorText").textContent=msg;
+  err.classList.remove("hidden");
+  sfxBad();
+}
+function tryCamera(){
+  if(camBusy||stream)return;
+  $("camError").classList.add("hidden");
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    camFail("insecure");return;
+  }
+  camBusy=true;
+  var btn=$("camBtn");
+  btn.disabled=true;
+  btn.textContent=lang==="id"?"Minta izin…":"Asking…";
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:960}},audio:false})
+  .then(function(s){
+    stream=s;camBusy=false;
+    var v=$("cam");v.srcObject=s;v.classList.remove("hidden");
+    var playPromise=v.play();if(playPromise&&playPromise.catch)playPromise.catch(function(){});
+    $("stageEmpty").classList.add("hidden");
+    $("camError").classList.add("hidden");
+    $("shootBtn").disabled=false;
+    $("camOffBtn").classList.remove("hidden");
+    showPose(lang==="id"?"Kamera nyala.":"Camera on.");
+    sfxGood();
+  })
+  .catch(function(e){
+    if(e&&(e.name==="OverconstrainedError"||e.name==="NotFoundError")&&!tryCamera.retried){
+      tryCamera.retried=true;
+      navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(function(s2){
+        stream=s2;camBusy=false;tryCamera.retried=false;
+        var v=$("cam");v.srcObject=s2;v.classList.remove("hidden");
+        var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});
+        $("stageEmpty").classList.add("hidden");$("camError").classList.add("hidden");
+        $("shootBtn").disabled=false;$("camOffBtn").classList.remove("hidden");
+        showPose(lang==="id"?"Kamera nyala.":"Camera on.");
+        sfxGood();
+      }).catch(function(e2){
+        camBusy=false;tryCamera.retried=false;
+        var b2=$("camBtn");b2.disabled=false;
+        b2.textContent=lang==="id"?"▶ Coba kamera":"▶ Try camera";
+        camFail(e2&&e2.name?e2.name:"error");
+      });
+      return;
+    }
+    camBusy=false;
+    btn.disabled=false;
+    btn.textContent=lang==="id"?"▶ Coba kamera":"▶ Try camera";
+    camFail(e&&e.name?e.name:"error");
+  });
+}
+$("camBtn").addEventListener("click",tryCamera);
+$("camBtnTop").addEventListener("click",tryCamera);
+$("uploadBtnTop").addEventListener("click",function(){$("uploadInput").click();});
+$("uploadBtnErr").addEventListener("click",function(){$("uploadInput").click();});
+$("camRetry").addEventListener("click",tryCamera);
+$("camOffBtn").addEventListener("click",function(){
+  if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
+  var v=$("cam");v.srcObject=null;v.classList.add("hidden");
+  $("stageEmpty").classList.remove("hidden");
+  var btn=$("camBtn");btn.disabled=false;
+  btn.textContent=lang==="id"?"▶ Coba kamera":"▶ Try camera";
+  $("shootBtn").disabled=true;
+  $("camOffBtn").classList.add("hidden");
+  $("poseBar").classList.add("hidden");
+  sfxClick();
+});
+function captureFrame(){
+  var v=$("cam"),cv=document.createElement("canvas");
+  cv.width=1120;cv.height=800;
+  var ctx=cv.getContext("2d");
+  var sw=v.videoWidth||1120,sh=v.videoHeight||800,target=1120/800,cw,ch,cx0,cy0;
+  if(sw/sh>target){ch=sh;cw=sh*target;cx0=(sw-cw)/2;cy0=0;}
+  else{cw=sw;ch=sw/target;cx0=0;cy0=(sh-ch)/2;}
+  ctx.translate(cv.width,0);ctx.scale(-1,1);
+  ctx.drawImage(v,cx0,cy0,cw,ch,0,0,cv.width,cv.height);
+  return cv;
+}
+$("shootBtn").addEventListener("click",function(){
+  if(shooting||!stream)return;
+  shooting=true;$("shootBtn").disabled=true;
+  photos=[];drawStrip();setDots(0,-1);
+  var poses=shuffle(POSES).slice(0,4),overlay=$("countOverlay");
+  (async function(){
+    for(var i=0;i<4;i++){
+      setDots(i,i);
+      showPose((i+1)+"/4 — "+poses[i][lang]);
+      await wait(1500);
+      overlay.classList.remove("hidden");
+      for(var n=3;n>=1;n--){overlay.textContent=String(n);beep(n===1?990:660,0.14);await wait(720);}
+      overlay.classList.add("hidden");
+      var flash=$("flash");
+      flash.style.transition="none";flash.style.opacity="0.95";
+      sfxShutter();
+      photos.push(captureFrame());
+      drawStrip();setDots(i+1,-1);
+      requestAnimationFrame(function(){flash.style.transition="opacity .4s";flash.style.opacity="0";});
+      await wait(650);
+    }
+    showPose(lang==="id"?"Beres → Download PNG.":"Done → Download PNG.");
+    sfxGood();confettiBurst();
+    shooting=false;$("shootBtn").disabled=false;
+  })();
+});
+$("uploadBtn").addEventListener("click",function(){$("uploadInput").click();});
+$("uploadInput").addEventListener("change",function(){
+  var files=Array.prototype.slice.call(this.files||[]).slice(0,4);
+  if(!files.length)return;
+  var loaded=[],pending=files.length;
+  files.forEach(function(file,idx){
+    var img=new Image();
+    img.onload=function(){
+      loaded[idx]=img;
+      if(--pending===0){
+        var imgs=loaded.filter(Boolean);
+        photos=[];
+        for(var i=0;i<4;i++)photos.push(imgs[i%imgs.length]);
+        setDots(4,-1);drawStrip();
+        showPose(lang==="id"?"Foto masuk → Download PNG.":"Photos in → Download PNG.");
+        $("stageEmpty").classList.add("hidden");
+        sfxGood();confettiBurst();
+      }
+    };
+    img.onerror=function(){if(--pending===0&&loaded.filter(Boolean).length===0)sfxBad();};
+    img.src=URL.createObjectURL(file);
+  });
+  this.value="";
+});
+$("retakeBtn").addEventListener("click",function(){
+  photos=[];setDots(0,-1);drawStrip();
+  showPose(lang==="id"?"Ulang. Muka lebih jelek.":"Redo. Worse faces.");
+  sfxClick();
+});
+$("downloadBtn").addEventListener("click",function(){
+  if(photos.length<4)return;
+  drawStrip();
+  $("stripCanvas").toBlob(function(blob){
+    if(!blob)return;
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="secret-santa-amboi-strip.png";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    sfxGood();
+  },"image/png");
+});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawStrip();});
+
+/* guess the number */
+var numState=null;
+var PROP_QUESTIONS=[
+ {id:"even",label:{en:"Even?",id:"Genap?"},test:function(n){return n%2===0;}},
+ {id:"m3",label:{en:"Multiple of 3?",id:"Kelipatan 3?"},test:function(n){return n%3===0;}},
+ {id:"m5",label:{en:"Multiple of 5?",id:"Kelipatan 5?"},test:function(n){return n%5===0;}},
+ {id:"prime",label:{en:"Prime?",id:"Prima?"},test:function(n){if(n<2)return false;for(var i=2;i*i<=n;i++)if(n%i===0)return false;return true;}},
+ {id:"sq",label:{en:"Square?",id:"Kuadrat?"},test:function(n){return Math.sqrt(n)%1===0;}},
+ {id:"seven",label:{en:"Has a 7?",id:"Ada 7?"},test:function(n){return String(n).indexOf("7")>-1;}}
+];
+function newNumber(){
+  numState={secret:1+Math.floor(Math.random()*100),lo:1,hi:100,asked:0,over:false,usedProps:{},log:[],verdict:null};
+  renderNumber();
+}
+function renderNumber(){
+  if(!numState)return;
+  var s=numState;
+  $("secretDisplay").textContent=s.over?String(s.secret):"?";
+  $("rangeLine").innerHTML="<b>"+s.lo+"–"+s.hi+"</b>";
+  $("qCount").innerHTML=(lang==="id"?"PERTANYAAN":"QUESTIONS")+" <b>"+s.asked+"</b>";
+  $("numVerdict").textContent=s.verdict?s.verdict[lang]:"";
+  $("propChips").innerHTML=PROP_QUESTIONS.map(function(q){
+    return '<button type="button" class="chip" data-prop="'+q.id+'"'+((s.usedProps[q.id]||s.over)?" disabled":"")+">"+esc(q.label[lang])+"</button>";
+  }).join("");
+  $("numLog").innerHTML=s.log.map(function(e){
+    return "<div><span>"+esc(e.q)+'</span><span class="'+e.cls+'">'+esc(e.ans)+"</span></div>";
+  }).join("");
+  $("higherBtn").disabled=s.over;$("guessBtn").disabled=s.over;$("revealNumBtn").disabled=s.over;
+}
+function answerYesNo(qText,yes){
+  var s=numState;s.asked++;
+  s.log.unshift({q:qText,ans:yes?(lang==="id"?"YA":"YES"):(lang==="id"?"TIDAK":"NO"),cls:yes?"ans-yes":"ans-no"});
+  if(yes)sfxGood();else sfxClick();
+  renderNumber();
+}
+$("higherBtn").addEventListener("click",function(){
+  var s=numState;if(s.over)return;
+  var x=parseInt($("higherInput").value,10);
+  if(!(x>=1&&x<=99)){$("higherInput").focus();sfxBad();return;}
+  var yes=s.secret>x;
+  if(yes)s.lo=Math.max(s.lo,x+1);else s.hi=Math.min(s.hi,x);
+  answerYesNo((lang==="id"?"Lebih besar dari ":"Higher than ")+x+"?",yes);
+  $("higherInput").value="";
+});
+$("higherInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("higherBtn").click();});
+$("propChips").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-prop]");if(!btn||numState.over)return;
+  var q=PROP_QUESTIONS.filter(function(p){return p.id===btn.dataset.prop;})[0];
+  numState.usedProps[q.id]=true;
+  answerYesNo(q.label[lang],q.test(numState.secret));
+});
+$("guessBtn").addEventListener("click",function(){
+  var s=numState;if(s.over)return;
+  var g=parseInt($("guessInput").value,10);
+  if(!(g>=1&&g<=100)){$("guessInput").focus();sfxBad();return;}
+  s.asked++;
+  if(g===s.secret){
+    s.over=true;
+    s.verdict={en:s.secret+". "+s.asked+" questions.",id:s.secret+". "+s.asked+" pertanyaan."};
+    s.log.unshift({q:(lang==="id"?"Tebakan: ":"Guess: ")+g,ans:lang==="id"?"BENER":"CORRECT",cls:"ans-yes"});
+    sfxGood();confettiBurst();
+  }else if(g<s.secret){
+    s.lo=Math.max(s.lo,g+1);
+    s.log.unshift({q:(lang==="id"?"Tebakan: ":"Guess: ")+g,ans:lang==="id"?"KECIL ↑":"LOW ↑",cls:"ans-no"});
+    sfxBad();
+  }else{
+    s.hi=Math.min(s.hi,g-1);
+    s.log.unshift({q:(lang==="id"?"Tebakan: ":"Guess: ")+g,ans:lang==="id"?"BESAR ↓":"HIGH ↓",cls:"ans-no"});
+    sfxBad();
+  }
+  $("guessInput").value="";renderNumber();
+});
+$("guessInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("guessBtn").click();});
+$("newNumBtn").addEventListener("click",function(){newNumber();sfxClick();});
+$("revealNumBtn").addEventListener("click",function(){
+  var s=numState;if(s.over)return;
+  s.over=true;
+  s.verdict={en:"It was "+s.secret+".",id:"Angkanya "+s.secret+"."};
+  renderNumber();sfxBad();
+});
+(function peek(){
+  var btn=$("peekBtn");
+  function show(e){e.preventDefault();if(numState&&!numState.over)$("secretDisplay").textContent=String(numState.secret);}
+  function hide(){if(numState&&!numState.over)$("secretDisplay").textContent="?";}
+  btn.addEventListener("pointerdown",show);
+  btn.addEventListener("pointerup",hide);
+  btn.addEventListener("pointerleave",hide);
+  btn.addEventListener("pointercancel",hide);
+})();
+</script>
+
+<script>
+"use strict";
+/* blind ranking: horrible situations only */
+var RANK_CATS=[
+ {name:{en:"Worst ways to wake up",id:"Cara bangun terburuk"},items:["Alarm at 5 AM","Roommate's alarm, roommate gone","Fire drill","Mom video-calling","Cold water on face"]},
+ {name:{en:"Things to step on barefoot",id:"Keinjak nyeker"},items:["Lego","Wet bathroom floor","Ice-cold tile","A cockroach","Someone's wet sock"]},
+ {name:{en:"Stuck here for 3 hours",id:"Kejebak 3 jam di sini"},items:["Elevator","Dorm bathroom, no phone","Traffic jam, full bladder","Airport, dead battery","Group project meeting"]},
+ {name:{en:"Sounds at 3 AM in the dorm",id:"Suara jam 3 pagi di asrama"},items:["Snoring through the wall","Alarm nobody turns off","Pipes banging","Someone cooking instant noodles","Cat screaming outside"]},
+ {name:{en:"Worst gifts to receive",id:"Kado terburuk"},items:["Socks again","Expired chocolate","A mug with their face","Homework help coupon","Your own gift regifted"]},
+ {name:{en:"Seatmate, 12-hour flight",id:"Sebelahmu, penerbangan 12 jam"},items:["Snores like an engine","Elbow on both armrests","Talks the whole flight","Smelly food from home","Kicks your seat hourly"]},
+ {name:{en:"Things to find in your food",id:"Nemu ini di makanan"},items:["Hair","Bone shard","Plastic","A whole chili","Something moving"]},
+ {name:{en:"Phone dies at 1% when…",id:"HP mati 1% pas…"},items:["Paying at checkout","Showing your ticket","Lost, no map","Mom is calling","Mid-photo with everyone"]},
+ {name:{en:"Roommate from hell",id:"Roommate dari neraka"},items:["Alarm at 5, wakes at 7","Eats your food, denies it","Lights on all night","Guests without asking","Never washes anything"]},
+ {name:{en:"Texts you never want",id:"Chat yang ditakuti"},items:["We need to talk","Check your grades","Class moved to 8 AM","Your package was returned","Call me. Now."]},
+ {name:{en:"Things to drop in the toilet",id:"Jatuh ke toilet"},items:["Phone","Student ID","AirPods, one side","Toothbrush","Your only key"]},
+ {name:{en:"Walk home in this weather",id:"Pulang jalan kaki, cuaca ini"},items:["-15 Dalian wind","Sideways rain","Black ice everywhere","Snow inside your shoes","Fog, zero visibility"]},
+ {name:{en:"Accidentally open in class",id:"Kebuka di kelas"},items:["TikTok at full volume","Photo gallery","Chat with your crush","Alarm from yesterday","Front camera, your face"]},
+ {name:{en:"Dorm kitchen smells",id:"Bau dapur asrama"},items:["Forgotten fish","Burnt instant noodles","Old cooking oil","Someone's durian","Trash nobody took out"]},
+ {name:{en:"Superpowers with a catch",id:"Superpower tapi…"},items:["Fly, but only backwards","Invisible, but you smell","Read minds, only insults","Teleport, always 1m off","Time travel, no return"]},
+ {name:{en:"Hear this from the dorm auntie",id:"Kata ibu asrama"},items:["Room inspection. Now.","Who cooked in the room?","Your guest must leave","Lights out in 5 minutes","We found the rice cooker"]},
+ {name:{en:"Dalian winter punishments",id:"Siksaan musim dingin Dalian"},items:["Wind rips your umbrella","Glasses fog indoors","Frozen dead phone","Ice stairs","Bus splash of slush"]},
+ {name:{en:"Canteen surprises",id:"Kejutan kantin"},items:["Bone in every bite","Lukewarm fries","Mystery green mush","Rubber egg","Soup, mostly water"]},
+ {name:{en:"Exam day disasters",id:"Bencana hari ujian"},items:["Wrong classroom","Forgot student ID","Pen dies, no spare","Studied the wrong chapter","Alarm never rang"]},
+ {name:{en:"Christmas party punishments",id:"Hukuman party natal"},items:["Sing solo, no music","Dance, everyone films","Gift wrap with oven mitts","Speech, zero preparation","Last slice, everyone watching"]},
+ {name:{en:"Laundry room horrors",id:"Horor laundry"},items:["Clothes moved to the floor","Someone else's wet socks","Machine eats your money","Your whites now pink","Detergent gone"]},
+ {name:{en:"WeChat group sins",id:"Dosa grup WeChat"},items:["Voice note, 3 minutes","@all at midnight","Sticker spam, 40 in a row","Fake news link","Reply-all: ok"]},
+ {name:{en:"Find in the shared fridge",id:"Di kulkas bersama"},items:["Milk from last semester","Unlabeled mystery box","Your food, half eaten","Ice covering everything","A single frozen dumpling"]},
+ {name:{en:"Ways to lose money in China",id:"Cara boncos di China"},items:["Taobao at 2 AM","Delivery every day","KTV, just one hour","Wrong transfer sent","Winter coat #4"]},
+ {name:{en:"Shower betrayals",id:"Dikhianati shower"},items:["Water turns ice-cold","Water stops, shampoo on","Towel gone","Roommate knocks nonstop","Drain full of hair"]},
+ {name:{en:"Public toilet finds",id:"Nemu di toilet umum"},items:["No tissue","Wet seat","Broken lock","Queue watching the door","Flooded floor"]},
+ {name:{en:"Worst group photo spot",id:"Posisi foto grup terburuk"},items:["Front, crouching","Behind the tall guy","Eyes closed, posted anyway","Cut off at the edge","Holding everyone's bags"]},
+ {name:{en:"Mom calls when…",id:"Ibu nelpon pas…"},items:["You're in class","Battery 2%","You're crying","Friends are loud behind you","You just fell asleep"]},
+ {name:{en:"Airport announcements",id:"Pengumuman bandara"},items:["Gate changed, far gate","Delayed 3 hours","Boarding, you're in the toilet","Your name, final call","Flight cancelled, midnight"]},
+ {name:{en:"Sneeze at the worst time",id:"Bersin di saat terburuk"},items:["Mid-exam silence","While drinking soup","In the elevator, packed","During your presentation","Right after the photo flash"]},
+ {name:{en:"WiFi dies during…",id:"WiFi mati pas…"},items:["Submitting assignment","Final boss fight","Video call with mom","Paying, money pending","Downloading before flight"]},
+ {name:{en:"Hear from your lecturer",id:"Kata dosen"},items:["Quiz. Now.","Who hasn't submitted?","Group of 2, not 5","Class at 7 AM tomorrow","See me after class"]},
+ {name:{en:"Bus ride punishments",id:"Siksaan naik bus"},items:["Standing, bag on your back","Driver brakes every 10 seconds","Someone's elbow in your ribs","AC dripping on you","Missed your stop, asleep"]},
+ {name:{en:"Birthday surprises gone wrong",id:"Kejutan ultah gagal"},items:["Cake dropped","Wrong name on cake","Surprise spoiled in group chat","Nobody showed up","Candle sets hair on fire"]},
+ {name:{en:"Phone storage full when…",id:"Memori HP penuh pas…"},items:["Recording the concert","Downloading boarding pass","Updating before exam","Saving the group photo","Installing the class app"]},
+ {name:{en:"Snowball hits you…",id:"Kena bola salju di…"},items:["Face","Down your neck","Ear","Fresh white shoes","Phone screen"]}
+
+];
+var rankState=null;
+function startRanking(catIdx){
+  rankState={cat:catIdx,queue:shuffle(RANK_CATS[catIdx].items),placed:[null,null,null,null,null],idx:0,history:[],done:false};
+  renderRanking();
+}
+function renderRanking(){
+  if(!rankState)return;
+  var s=rankState;
+  $("rankCats").innerHTML=RANK_CATS.map(function(c,i){
+    return '<button type="button" class="chip'+(i===s.cat?" on":"")+'" data-cat="'+i+'">'+esc(c.name[lang])+"</button>";
+  }).join("");
+  if(s.idx<5){
+    $("rankProgress").textContent=(s.idx+1)+" / 5 — "+RANK_CATS[s.cat].name[lang].toUpperCase();
+    $("rankItem").textContent=s.queue[s.idx];
+    $("rankVerdict").textContent="";
+  }else{
+    $("rankProgress").textContent=RANK_CATS[s.cat].name[lang].toUpperCase();
+    $("rankItem").textContent=lang==="id"?"Terkunci.":"Locked.";
+    $("rankVerdict").textContent=lang==="id"?"Screenshot. Debat mulai.":"Screenshot it. Debate starts.";
+  }
+  $("rankSlots").innerHTML=s.placed.map(function(item,i){
+    if(item)return '<button type="button" class="rank-slot filled" disabled><span class="r">#'+(i+1)+'</span><span class="v">'+esc(item)+"</span></button>";
+    return '<button type="button" class="rank-slot empty" data-slot="'+i+'"'+(s.idx>=5?" disabled":"")+'><span class="r">#'+(i+1)+'</span><span class="hint">—</span></button>';
+  }).join("");
+  $("rankUndo").disabled=s.history.length===0;
+}
+$("rankCats").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-cat]");if(!btn)return;
+  startRanking(Number(btn.dataset.cat));sfxClick();
+});
+$("rankSlots").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-slot]");if(!btn)return;
+  var s=rankState;if(s.idx>=5)return;
+  var slot=Number(btn.dataset.slot);
+  if(s.placed[slot])return;
+  s.placed[slot]=s.queue[s.idx];s.history.push(slot);s.idx++;
+  if(s.idx>=5){sfxGood();confettiBurst();}else sfxClick();
+  renderRanking();
+});
+$("rankUndo").addEventListener("click",function(){
+  var s=rankState;if(!s.history.length)return;
+  s.placed[s.history.pop()]=null;s.idx--;
+  renderRanking();sfxClick();
+});
+$("rankRestart").addEventListener("click",function(){startRanking(rankState.cat);sfxClick();});
+$("rankRandom").addEventListener("click",function(){
+  var i;do{i=Math.floor(Math.random()*RANK_CATS.length);}while(i===rankState.cat);
+  startRanking(i);sfxClick();
+});
+
+/* pass the phone: 64 */
+var PASS_PROMPTS=[
+ ["eats Indomie dry, straight from the pack","makan Indomie kering dari bungkusnya"],
+ ["has never made an 8 AM class on time","nggak pernah tepat waktu kelas jam 8"],
+ ["has a room that smells like old noodles","kamarnya bau mie lama"],
+ ["wears three jackets at 20 degrees","pakai tiga jaket di 20 derajat"],
+ ["still translates 'thank you' before saying it","masih nerjemahin 'makasih' sebelum ngomong"],
+ ["is always late, blaming traffic","selalu telat, nyalahin macet"],
+ ["kills their allowance on delivery","uang saku habis buat delivery"],
+ ["treats WeChat Pay like free money","nganggep WeChat Pay uang gratis"],
+ ["ignores every group announcement","ngabaikan semua pengumuman grup"],
+ ["is hiding a rice cooker from the auntie","nyembunyiin rice cooker dari ibu asrama"],
+ ["has 50 photos of street food, zero of people","50 foto street food, nol foto orang"],
+ ["bargains in a fixed-price store","nawar di toko harga pas"],
+ ["slept through the fire drill","tidur pas fire drill"],
+ ["leaves laundry living in the machine","laundry-nya tinggal di mesin"],
+ ["blames the VPN for missing homework","nyalahin VPN soal PR"],
+ ["hoards free napkins like currency","nimbun tisu gratis kayak mata uang"],
+ ["claims fluent Chinese after one semester","ngaku lancar Mandarin satu semester"],
+ ["orders spicy, then suffers in silence","pesan pedas, menderita diam-diam"],
+ ["lost 3 umbrellas to Dalian wind","kehilangan 3 payung kena angin Dalian"],
+ ["slides to class in a blizzard","meluncur ke kelas pas badai salju"],
+ ["can't name their major in Chinese","nggak bisa sebut jurusannya dalam Mandarin"],
+ ["borrows everything and forgets","pinjam semua, lupa semua"],
+ ["video-calls family at 3 AM","video call keluarga jam 3 pagi"],
+ ["collects plastic bags inside plastic bags","koleksi kantong plastik dalam kantong plastik"],
+ ["is nicer to the campus cat than to us","lebih baik ke kucing kampus daripada ke kita"],
+ ["has a battery that dies in every emergency","baterainya mati di tiap darurat"],
+ ["picks a photo filter for one hour","milih filter foto satu jam"],
+ ["puts chili on absolutely everything","kasih cabai ke semuanya"],
+ ["fixed their furniture with duct tape","benerin furnitur pakai lakban"],
+ ["uses Taobao boxes as room decor","kotak Taobao jadi dekor kamar"],
+ ["only cooks noodles and eggs","cuma bisa masak mie dan telur"],
+ ["falls asleep on the group call","ketiduran di group call"],
+ ["has a gym membership, never used","punya membership gym, nggak pernah dipakai"],
+ ["packed a suitcase mostly full of Indomie","koper isinya kebanyakan Indomie"],
+ ["flirts through a dictionary app","flirting lewat aplikasi kamus"],
+ ["has a mountain of unwashed dishes","gunung piring kotor"],
+ ["wears sunglasses indoors","pakai kacamata hitam di dalam ruangan"],
+ ["panics when the laoshi asks a question","panik ditanya laoshi"],
+ ["has lived with a cracked screen forever","hidup dengan layar retak selamanya"],
+ ["lets their alarm ring for 20 minutes","alarm bunyi 20 menit dibiarkan"],
+ ["carries a whole pharmacy everywhere","bawa apotek ke mana-mana"],
+ ["loses their student ID every month","ngilangin kartu mahasiswa tiap bulan"],
+ ["needs 50 takes for one TikTok","50 take buat satu TikTok"],
+ ["nods along, understanding nothing","ngangguk, nggak paham apa-apa"],
+ ["smuggles hot food into the library","nyelundupin makanan panas ke perpustakaan"],
+ ["gets lost on the same route daily","nyasar di rute yang sama tiap hari"],
+ ["sends voice notes that should be texts","voice note yang harusnya chat"],
+ ["sleeps 12 hours, still tired","tidur 12 jam, tetap capek"],
+ ["starts group work at midnight","mulai kerja kelompok tengah malam"],
+ ["has screen time that is a crime","screen time-nya kriminal"],
+ ["lives permanently at 2% battery","hidup permanen di baterai 2%"],
+ ["says 'not cold' while shaking","bilang 'nggak dingin' sambil gemetar"],
+ ["orders the spiciest, regrets instantly","pesan terpedas, langsung nyesel"],
+ ["is 15 minutes late to everything","telat 15 menit ke semuanya"],
+ ["becomes the DJ and never gives the aux back","jadi DJ, aux nggak balik"],
+ ["is the loudest shower singer in the dorm","penyanyi kamar mandi terkeras"],
+ ["cycles against Dalian wind for fun","gowes lawan angin Dalian buat senang-senang"],
+ ["feeds everyone snacks like a grandma","ngasih jajan ke semua kayak nenek"],
+ ["types wkwk and lol in the same sentence","nulis wkwk dan lol dalam satu kalimat"],
+ ["'studies' on Douyin for 2 hours","'belajar' di Douyin 2 jam"],
+ ["gets Taobao packages every single day","paket Taobao tiap hari"],
+ ["bargains until the auntie gives up","nawar sampai ibunya menyerah"],
+ ["can sleep absolutely anywhere","bisa tidur di mana saja"],
+ ["photographs food before anyone may eat","foto makanan sebelum ada yang boleh makan"]
+].map(function(p){return{en:"…"+p[0],id:"…"+p[1]};});
+var DARES=[
+ {en:"Dare: Christmas chorus. Full volume.",id:"Dare: reff natal. Volume penuh."},
+ {en:"Dare: Dalian wind impression.",id:"Dare: tiruin kena angin Dalian."},
+ {en:"Dare: compliment everyone. 20 seconds.",id:"Dare: puji semua orang. 20 detik."},
+ {en:"Dare: KTV dance. Lights on.",id:"Dare: joget KTV. Lampu nyala."},
+ {en:"Dare: movie-trailer voice. Until next prompt.",id:"Dare: suara trailer film. Sampai prompt berikut."},
+ {en:"Dare: open your gift. Slow motion.",id:"Dare: buka kado. Slow motion."}
+];
+var passState={dur:20,left:20,running:false,paused:false,idx:-1,caught:false,dare:null,lastWhole:-1,timer:null};
+function nextPrompt(){
+  var i;do{i=Math.floor(Math.random()*PASS_PROMPTS.length);}while(i===passState.idx);
+  passState.idx=i;passState.caught=false;passState.dare=null;
+  renderPassText();
+}
+function renderPassText(){
+  if(passState.idx<0)return;
+  var p=PASS_PROMPTS[passState.idx],el=$("passPrompt");
+  if(passState.caught){
+    el.innerHTML='<span class="caught">'+(lang==="id"?"KETANGKEP.":"CAUGHT.")+"</span>";
+    $("passGloss").textContent=passState.dare?passState.dare[lang]:"";
+  }else{
+    el.textContent=p.en;
+    $("passGloss").textContent=p.id;
+  }
+  $("passPause").textContent=passState.paused?(lang==="id"?"Lanjut":"Resume"):"Pause";
+  renderPassClock();
+}
+function renderPassClock(){
+  var left=Math.max(0,passState.left);
+  $("passClock").textContent=passState.caught?(lang==="id"?"HABIS":"TIME"):(passState.running||left<passState.dur?String(Math.ceil(left)):"--");
+  $("passClock").className=left<=5&&passState.running?"caught":"";
+  var fill=$("timerFill");
+  fill.style.width=(passState.dur?Math.max(0,left/passState.dur*100):0)+"%";
+  fill.className=left<=5?"low":"";fill.id="timerFill";
+}
+function stopPassTimer(){
+  if(passState.timer){clearInterval(passState.timer);passState.timer=null;}
+  passState.running=false;
+}
+function runPassTimer(){
+  stopPassTimer();
+  passState.running=true;passState.paused=false;
+  passState.lastWhole=Math.ceil(passState.left);
+  passState.timer=setInterval(function(){
+    if(passState.paused)return;
+    passState.left-=0.1;
+    var whole=Math.ceil(passState.left);
+    if(whole!==passState.lastWhole){
+      passState.lastWhole=whole;
+      if(whole<=5&&whole>0)beep(700+(5-whole)*140,0.1);
+    }
+    if(passState.left<=0){
+      passState.left=0;stopPassTimer();
+      passState.caught=true;passState.dare=pick(DARES);
+      sfxAlarm();renderPassText();return;
+    }
+    renderPassClock();
+  },100);
+  renderPassClock();
+}
+$("passDurations").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-dur]");if(!btn)return;
+  passState.dur=Number(btn.dataset.dur);passState.left=passState.dur;
+  Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===btn);});
+  renderPassClock();sfxClick();
+});
+$("passStart").addEventListener("click",function(){
+  nextPrompt();passState.left=passState.dur;runPassTimer();sfxClick();
+});
+$("passNext").addEventListener("click",function(){
+  nextPrompt();passState.left=passState.dur;
+  if(passState.running)runPassTimer();else renderPassClock();
+  sfxClick();
+});
+$("passPause").addEventListener("click",function(){
+  if(!passState.running)return;
+  passState.paused=!passState.paused;
+  this.textContent=passState.paused?(lang==="id"?"Lanjut":"Resume"):"Pause";
+  sfxClick();
+});
+</script>
+
+<script>
+"use strict";
+/* guess the song: 50, indirect clues */
+var SONGS=[
+ ["All I Want for Christmas Is You","Mariah Carey","xmas","🧊👩‍🎤📅1️⃣1️⃣"],
+ ["Last Christmas","Wham!","xmas","💔📆🎁🚮"],
+ ["Santa Tell Me","Ariana Grande","xmas","🎅🤫💬❓"],
+ ["Mistletoe","Justin Bieber","xmas","🌿💋🎸"],
+ ["Underneath the Tree","Kelly Clarkson","xmas","🎄⬇️🎁👀"],
+ ["It's Beginning to Look a Lot Like Christmas","Michael Bublé","xmas","👀🏙️🎄✨"],
+ ["White Christmas","Bing Crosby","xmas","🤍❄️💭🎙️"],
+ ["Feliz Navidad","José Feliciano","xmas","🇪🇸🎄🎸🪇"],
+ ["Jingle Bell Rock","Bobby Helms","xmas","🔔🎸🕺5️⃣0️⃣"],
+ ["Rudolph the Red-Nosed Reindeer","Gene Autry","xmas","🦌🔴💡🌫️"],
+ ["Blinding Lights","The Weeknd","pop","🌃🚗💡😵"],
+ ["As It Was","Harry Styles","pop","🪞🔄👦📞"],
+ ["Anti-Hero","Taylor Swift","pop","🦸‍♀️🚫🪞😬"],
+ ["Bad Guy","Billie Eilish","pop","😈🤫🎧👟"],
+ ["Levitating","Dua Lipa","pop","🌌🛸💃✨"],
+ ["Espresso","Sabrina Carpenter","pop","☕🌙👀💋"],
+ ["Birds of a Feather","Billie Eilish","pop","🐦🪶♾️💙"],
+ ["Please Please Please","Sabrina Carpenter","pop","🙏🙏🙏😭"],
+ ["APT.","Rosé & Bruno Mars","kpop","🏢🎲🍻🇰🇷"],
+ ["Die With A Smile","Lady Gaga & Bruno Mars","pop","😊🌍💥🤲"],
+ ["Perfect","Ed Sheeran","pop","🌌💃🦶🌱"],
+ ["Shape of You","Ed Sheeran","pop","🔷👉🛏️🎶"],
+ ["Someone Like You","Adele","pop","👋💔🚪🌧️"],
+ ["Rolling in the Deep","Adele","pop","🌊🔥🖐️💔"],
+ ["Halo","Beyoncé","pop","😇⭕💡🧱"],
+ ["Umbrella","Rihanna","pop","☂️🌧️♾️👯"],
+ ["Toxic","Britney Spears","pop","☠️💉💋🎻"],
+ ["Stay","The Kid LAROI & Justin Bieber","pop","✋⏳🍺📞"],
+ ["Hati-Hati di Jalan","Tulus","indo","🛣️⚠️💔🚶"],
+ ["Monokrom","Tulus","indo","⬛⬜🎞️🙏"],
+ ["Akad","Payung Teduh","indo","💍☂️🌙🤲"],
+ ["Zona Nyaman","Fourtwnty","indo","🛋️☕🌿😌"],
+ ["Evaluasi","Hindia","indo","📝🪞🌧️🔁"],
+ ["Secukupnya","Hindia","indo","🤲⚖️🌧️🫂"],
+ ["Laskar Pelangi","Nidji","indo","🌈🏝️👧📚"],
+ ["Separuh Aku","NOAH","indo","🌓💔🧍"],
+ ["Mantan Terindah","Raisa","indo","💔✨👋🌙"],
+ ["Ojo Dibandingke","Denny Caknan","indo","⚖️🚫💔🎤"],
+ ["Dynamite","BTS","kpop","🧨🪩🕺✨"],
+ ["Butter","BTS","kpop","🧈💛🕺😎"],
+ ["How You Like That","BLACKPINK","kpop","🖤💗👀🔥"],
+ ["Pink Venom","BLACKPINK","kpop","💗☠️🐍👑"],
+ ["Hype Boy","NewJeans","kpop","👟💙📼✨"],
+ ["Love Dive","IVE","kpop","💘🤿🪞✨"],
+ ["Bohemian Rhapsody","Queen","old","👑🎭⚡🎹"],
+ ["Hotel California","Eagles","old","🏨🌴🚗🔒"],
+ ["Imagine","John Lennon","old","💭🌍☮️🎹"],
+ ["Dancing Queen","ABBA","old","💃👑🪩1️⃣7️⃣"],
+ ["Billie Jean","Michael Jackson","old","🕺🧤👞✨"],
+ ["Sweet Child O' Mine","Guns N' Roses","old","🎸🌹👧💙"]
+].map(function(s){return{title:s[0],artist:s[1],genre:s[2],emoji:s[3]};});
+var songState=null;
+function startSongs(){
+  songState={deck:shuffle(SONGS),idx:0,score:0,streak:0,correct:0,answered:false,finished:false,options:[],hintUsed:false};
+  renderSongRound();
+}
+function renderSongMeta(){
+  if(!songState)return;
+  $("songRound").textContent=Math.min(songState.idx+1,50)+"/50";
+  $("songScore").textContent=String(songState.score);
+  $("songStreak").textContent=String(songState.streak);
+}
+function renderSongRound(){
+  var s=songState,song=s.deck[s.idx];
+  s.answered=false;s.hintUsed=false;
+  var sameArtist=SONGS.filter(function(x){return x.artist===song.artist&&x.title!==song.title;});
+  var sameGenre=SONGS.filter(function(x){return x.genre===song.genre&&x.artist!==song.artist;});
+  var rest=SONGS.filter(function(x){return x.genre!==song.genre;});
+  var wrongs=shuffle(sameArtist).concat(shuffle(sameGenre)).concat(shuffle(rest)).slice(0,3);
+  s.options=shuffle([song].concat(wrongs));
+  $("songEmoji").textContent=song.emoji;
+  $("songHint").classList.add("hidden");$("songHint").textContent="";
+  $("songVerdict").textContent="";
+  $("songNext").classList.add("hidden");
+  $("songRestart").classList.add("hidden");
+  $("songHintBtn").disabled=false;$("songSkipBtn").disabled=false;
+  $("songOptions").innerHTML=s.options.map(function(o,i){
+    return '<button type="button" class="song-opt" data-opt="'+i+'">'+esc(o.title)+"</button>";
+  }).join("");
+  renderSongMeta();
+}
+$("songOptions").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-opt]");if(!btn)return;
+  var s=songState;if(s.answered||s.finished)return;
+  s.answered=true;
+  var song=s.deck[s.idx],chosen=s.options[Number(btn.dataset.opt)];
+  var correct=chosen.title===song.title;
+  Array.prototype.forEach.call($("songOptions").children,function(el,i){
+    el.disabled=true;
+    if(s.options[i].title===song.title)el.classList.add("right");
+    else if(el===btn)el.classList.add("wrong");
+  });
+  if(correct){
+    var pts=100+s.streak*20;
+    s.score+=pts;s.streak++;s.correct++;
+    $("songVerdict").textContent="+"+pts+" — "+song.title+" · "+song.artist;
+    sfxGood();
+    if(s.streak>=3)confettiBurst();
+  }else{
+    s.streak=0;
+    $("songVerdict").textContent=(lang==="id"?"Bukan. ":"No. ")+song.title+" · "+song.artist;
+    sfxBad();
+  }
+  $("songHintBtn").disabled=true;$("songSkipBtn").disabled=true;
+  var next=$("songNext");
+  next.textContent=s.idx>=49?(lang==="id"?"Skor akhir":"Final"):((s.idx+1)%10===0?((s.idx+1)+"/50 · "+(lang==="id"?"Lanjut":"Continue")):(lang==="id"?"Berikutnya":"Next"));
+  next.classList.remove("hidden");
+  renderSongMeta();
+});
+
+$("songSkipBtn").addEventListener("click",function(){
+  var s=songState;if(!s||s.answered||s.finished)return;
+  s.answered=true;s.streak=0;
+  var song=s.deck[s.idx];
+  Array.prototype.forEach.call($("songOptions").children,function(el,i){
+    el.disabled=true;
+    if(s.options[i].title===song.title)el.classList.add("right");
+  });
+  $("songVerdict").textContent="Skip. "+song.title+" · "+song.artist;
+  $("songHintBtn").disabled=true;this.disabled=true;
+  var next=$("songNext");
+  next.textContent=s.idx>=49?(lang==="id"?"Skor akhir":"Final"):((s.idx+1)%10===0?((s.idx+1)+"/50 · "+(lang==="id"?"Lanjut":"Continue")):(lang==="id"?"Berikutnya":"Next"));
+  next.classList.remove("hidden");
+  sfxBad();renderSongMeta();
+});
+$("songHintBtn").addEventListener("click",function(){
+  var s=songState;
+  if(s.answered||s.hintUsed)return;
+  s.hintUsed=true;
+  s.score=Math.max(0,s.score-30);
+  var song=s.deck[s.idx];
+  $("songHint").textContent="−30 · "+song.artist;
+  $("songHint").classList.remove("hidden");
+  this.disabled=true;
+  renderSongMeta();sfxClick();
+});
+$("songNext").addEventListener("click",function(){
+  var s=songState;
+  if(s.idx>=49){
+    s.finished=true;
+    $("songEmoji").textContent="★";
+    $("songOptions").innerHTML="";
+    $("songNext").classList.add("hidden");
+    $("songRestart").classList.remove("hidden");
+    $("songHint").classList.add("hidden");
+    $("songVerdict").textContent=(lang==="id"?"Skor: ":"Score: ")+s.score+" · "+s.correct+"/50";
+    sfxGood();confettiBurst();renderSongMeta();
+    return;
+  }
+  s.idx++;renderSongRound();sfxClick();
+});
+$("songRestart").addEventListener("click",function(){startSongs();sfxClick();});
+
+/* two truths one lie */
+var truthState={lie:-1,statements:[],votes:[0,0,0],revealed:false,locked:false};
+document.querySelectorAll(".lie-chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    truthState.lie=Number(chip.dataset.lie);
+    document.querySelectorAll(".lie-chip").forEach(function(c){c.classList.toggle("on",c===chip);});
+    sfxClick();
+  });
+});
+$("truthExample").addEventListener("click",function(){
+  if(lang==="id"){
+    $("truth1").value="Mala hotpot 3 hari berturut-turut";
+    $("truth2").value="Hafal semua stasiun Metro Line 1";
+    $("truth3").value="Ketiduran di kelas jam 8";
+  }else{
+    $("truth1").value="Mala hotpot, 3 days straight";
+    $("truth2").value="Every Metro Line 1 stop, memorized";
+    $("truth3").value="Asleep in an 8 AM class";
+  }
+  truthState.lie=1;
+  document.querySelectorAll(".lie-chip").forEach(function(c){c.classList.toggle("on",Number(c.dataset.lie)===1);});
+  sfxClick();
+});
+$("truthForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var vals=[$("truth1").value.trim(),$("truth2").value.trim(),$("truth3").value.trim()];
+  var err=$("truthError");
+  if(vals.some(function(v){return!v;})||truthState.lie<0){
+    err.textContent=lang==="id"?"Isi 3. Tandai bohongnya.":"Fill 3. Mark the lie.";
+    err.classList.remove("hidden");sfxBad();return;
+  }
+  err.classList.add("hidden");
+  truthState.statements=vals;truthState.votes=[0,0,0];
+  truthState.revealed=false;truthState.locked=true;
+  $("truthForm").classList.add("hidden");
+  $("truthVote").classList.remove("hidden");
+  $("truthVerdict").textContent="";
+  renderTruthVote();sfxGood();
+  $("truthVote").scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"center"});
+});
+function renderTruthVote(){
+  if(!truthState.locked)return;
+  var s=truthState;
+  $("voteGrid").innerHTML=s.statements.map(function(text,i){
+    var cls="vote-card",tag="";
+    if(s.revealed){
+      if(i===s.lie){cls+=" is-lie";tag='<span class="tag">★ '+(lang==="id"?"BOHONG":"LIE")+"</span>";}
+      else{cls+=" is-true";tag='<span class="tag">'+(lang==="id"?"BENER":"TRUE")+"</span>";}
+    }
+    return '<button type="button" class="'+cls+'" data-vote="'+i+'"'+(s.revealed?" disabled":"")+">"+tag+
+      '<span class="t">'+esc(text)+"</span>"+
+      '<span class="votes">'+s.votes[i]+" VOTES</span></button>";
+  }).join("");
+}
+$("voteGrid").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-vote]");if(!btn||truthState.revealed)return;
+  truthState.votes[Number(btn.dataset.vote)]++;
+  renderTruthVote();sfxClick();
+});
+$("truthReveal").addEventListener("click",function(){
+  var s=truthState;if(s.revealed)return;
+  s.revealed=true;
+  var max=Math.max.apply(null,s.votes);
+  var got=max>0&&s.votes[s.lie]===max;
+  $("truthVerdict").textContent=got?(lang==="id"?"Ketangkep.":"Caught."):(lang==="id"?"Bohongnya menang.":"Lie wins.");
+  renderTruthVote();
+  if(got){sfxGood();confettiBurst();}else sfxBad();
+});
+$("truthReset").addEventListener("click",function(){
+  truthState={lie:-1,statements:[],votes:[0,0,0],revealed:false,locked:false};
+  ["truth1","truth2","truth3"].forEach(function(id){$(id).value="";});
+  document.querySelectorAll(".lie-chip").forEach(function(c){c.classList.remove("on");});
+  $("truthVote").classList.add("hidden");
+  $("truthForm").classList.remove("hidden");
+  sfxClick();
+});
+</script>
+
+<script>
+"use strict";
+/* init */
+newNumber();
+startRanking(Math.floor(Math.random()*RANK_CATS.length));
+nextPrompt();
+passState.left=passState.dur;
+renderPassClock();
+startSongs();
+applyLang("id");
+</script>
+</body>
+</html>
