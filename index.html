@@ -156,6 +156,8 @@ label.f{display:block;font-weight:800;margin:0 0 8px;letter-spacing:.04em}
 #paperRow .tl{font-size:9.5px}
 #filigreeRow{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 #filigreeRow .tl{font-size:9.5px}
+#filterRow{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#filterRow .tl{font-size:9.5px}
 .mini-preview{display:none}
 .thumb-grid.wide{grid-template-columns:repeat(4,1fr)}
 .thumb{min-width:0;background:var(--black);border:2px solid #2c4636;color:var(--sage);padding:5px 4px 4px;display:grid;gap:4px;justify-items:center;min-height:44px}
@@ -182,9 +184,7 @@ label.f{display:block;font-weight:800;margin:0 0 8px;letter-spacing:.04em}
 .stage-title{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(38px,4.4vw,68px);line-height:.92;white-space:nowrap}
 .stage-title em{color:var(--red)}
 .stage-msg{font-family:VT323,monospace;font-size:clamp(26px,3.6vw,40px);color:var(--gold);letter-spacing:.04em;overflow-wrap:anywhere}
-#propLayer{position:absolute;inset:0;overflow:hidden}
-.cam-prop{position:absolute;transform-origin:center;cursor:grab;touch-action:none;image-rendering:pixelated}
-.cam-prop.sel{outline:3px dashed var(--gold);outline-offset:2px}
+#pixelPreview{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #poseBar{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:var(--ink);padding:11px 18px;z-index:5;
   font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(23px,3vw,34px);font-weight:600;line-height:1.1}
 #countOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:6;
@@ -207,11 +207,8 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidde
 .strip-viewport{width:min(220px,calc((100vh - 330px)/3));min-width:138px}
 .strip-viewport.dropping{overflow:hidden;border-left:2px solid var(--gold);border-right:2px solid var(--gold);padding:0 5px;animation:sway 2.4s ease-in-out}
 @keyframes sway{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-.7deg)}65%{transform:rotate(.5deg)}}
-#stripCanvas{width:100%;height:auto;display:block;border:3px solid var(--ink);background:#F5F2EB;touch-action:none;cursor:grab}
+#stripCanvas{width:100%;height:auto;display:block;border:3px solid var(--ink);background:#F5F2EB}
 #stripCanvas.drop-anim{transition:transform 2.4s cubic-bezier(.25,.8,.35,1)}
-.sticker-bar{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
-.sticker-bar button{background:var(--black);color:var(--ink);border:2px solid var(--gold);font-weight:800;min-width:48px;min-height:44px;padding:7px 11px;font-size:16px}
-.sticker-bar button:hover{background:var(--red);border-color:var(--red)}
 .preview-col .btn{width:100%}
 .preview-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
 .preview-row .btn{padding:10px 6px;font-size:13.5px;min-height:46px}
@@ -601,12 +598,12 @@ footer .huge em{color:var(--red)}
         <div class="thumb-grid" id="accRow" role="group" aria-label="Aksesoris"></div>
       </div>
       <div class="rail-sec">
-        <div class="rail-head"><span class="kicker" data-en="PAPER" data-id="KERTAS">KERTAS</span><span class="count">8</span></div>
-        <div class="thumb-grid" id="paperRow" role="group" aria-label="Kertas"></div>
+        <div class="rail-head"><span class="kicker">FILTER</span><span class="count">10</span></div>
+        <div class="thumb-grid" id="filterRow" role="group" aria-label="Filter"></div>
       </div>
       <div class="rail-sec">
-        <div class="rail-head"><span class="kicker">FILTER</span><span class="count">4</span></div>
-        <div class="thumb-grid" id="filterRow" role="group" aria-label="Filter"></div>
+        <div class="rail-head"><span class="kicker" data-en="PAPER" data-id="KERTAS">KERTAS</span><span class="count">8</span></div>
+        <div class="thumb-grid" id="paperRow" role="group" aria-label="Kertas"></div>
       </div>
       <div class="rail-sec">
         <div class="rail-head"><span class="kicker">FILIGREE</span><span class="count">5</span></div>
@@ -631,7 +628,7 @@ footer .huge em{color:var(--red)}
     <div class="stage-col">
       <div class="stage" id="stage">
         <video id="cam" autoplay playsinline muted class="hidden"></video>
-        <div id="propLayer" aria-hidden="true"></div>
+        <canvas id="pixelPreview" class="hidden" width="1120" height="800" aria-hidden="true"></canvas>
         <div class="stage-empty" id="stageEmpty">
           <div class="tree-side"><canvas id="boothTree" width="330" height="430" role="img" aria-label="Christmas tree"></canvas></div>
           <div class="stage-intro">
@@ -670,12 +667,6 @@ footer .huge em{color:var(--red)}
       </div>
       <div class="strip-viewport" id="stripViewport">
         <canvas id="stripCanvas" width="800" height="2400" aria-label="Photo strip"></canvas>
-      </div>
-      <div class="sticker-bar hidden" id="stickerBar">
-        <button type="button" id="stSmaller" aria-label="Smaller">−</button>
-        <button type="button" id="stBigger" aria-label="Bigger">+</button>
-        <button type="button" id="stRotate" aria-label="Rotate">⟳</button>
-        <button type="button" id="stDelete" aria-label="Delete">✕</button>
       </div>
       <button class="btn gold big" id="downloadBtn" type="button" disabled>Download PNG</button>
       <div class="preview-row">
@@ -1133,10 +1124,27 @@ var FILIGREES=[
 ];
 var FILTERS=[
  {id:"none",name:{en:"None",id:"Polos"}},
- {id:"bw",name:{en:"B&W",id:"Hitam putih"}},
+ {id:"vivid",name:{en:"Vivid",id:"Vivid"}},
  {id:"warm",name:{en:"Warm",id:"Hangat"}},
+ {id:"cool",name:{en:"Cool",id:"Dingin"}},
+ {id:"film",name:{en:"Film",id:"Film"}},
+ {id:"sepia",name:{en:"Sepia",id:"Sepia"}},
+ {id:"bw",name:{en:"B&W",id:"B&W"}},
+ {id:"mono",name:{en:"Mono+",id:"Mono+"}},
+ {id:"glow",name:{en:"Glow",id:"Glow"}},
  {id:"pixel",name:{en:"Pixel",id:"Pixel"}}
 ];
+/* one definition drives live camera preview, strip render, downloads, thumbs */
+var FILTER_CSS={
+ vivid:"saturate(1.65) contrast(1.12)",
+ warm:"sepia(0.45) saturate(1.35) contrast(1.05)",
+ cool:"saturate(1.15) contrast(1.06) brightness(1.03) hue-rotate(-12deg)",
+ film:"sepia(0.18) saturate(0.72) contrast(0.92) brightness(1.08)",
+ sepia:"sepia(0.85) contrast(1.02) brightness(1.02)",
+ bw:"grayscale(1) contrast(1.06)",
+ mono:"grayscale(1) contrast(1.38) brightness(1.05)",
+ glow:"brightness(1.13) saturate(1.22) contrast(0.94)"
+};
 var ACCS=[
  {id:"hat",name:{en:"Santa Hat",id:"Topi Santa"}},
  {id:"antlers",name:{en:"Antlers",id:"Tanduk Rusa"}},
@@ -1154,7 +1162,7 @@ var ACCS=[
 var frameIdx=0,paperIdx=-1,filigree="bows",photoFilter="none";
 var photos=[],stream=null,camBusy=false,shooting=false,shootToken=0;
 var boothState="intro",retakeTarget=-1,devDotsTimer=null;
-var stickers=[],selUid=null,stickerSeq=0;
+var selectedAccs={hat:true,bells:true}; /* frame decorations only, fixed spots */
 function T(en,id){return lang==="id"?id:en;}
 var PIXEL_MAPS={
  star:{map:["...X...","...X...",".XXXXX.","XXXXXXX",".XXXXX.","..X.X..",".X...X."],colors:{X:"#d9a441"}},
@@ -1289,14 +1297,13 @@ function drawPhotoInto(ctx,src,x,y,w,h){
   else{cw=sw;ch=sw/target;cx0=0;cy0=(sh-ch)/2;}
   ctx.save();
   if(photoFilter==="pixel"){
-    var tw=84,th=Math.round(84*h/w),tmp=document.createElement("canvas");
+    var tw=52,th=Math.round(52*h/w),tmp=document.createElement("canvas");
     tmp.width=tw;tmp.height=th;
     tmp.getContext("2d").drawImage(src,cx0,cy0,cw,ch,0,0,tw,th);
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(tmp,x,y,w,h);
   }else{
-    if(photoFilter==="bw")ctx.filter="grayscale(1) contrast(1.06)";
-    else if(photoFilter==="warm")ctx.filter="sepia(0.45) saturate(1.35) contrast(1.05)";
+    if(FILTER_CSS[photoFilter])ctx.filter=FILTER_CSS[photoFilter];
     ctx.drawImage(src,cx0,cy0,cw,ch,x,y,w,h);
   }
   ctx.restore();
@@ -1440,6 +1447,24 @@ function fitFont(ctx,text,weight,size,family,maxW){
   while(ctx.measureText(text).width>maxW&&s>24){s-=4;ctx.font=weight+" "+s+"px "+family;}
   return s;
 }
+/* accessories live on the frame, never on the photo: each one has one small
+   fixed spot (header corners, side rails beside each photo, footer corners),
+   click toggles it on/off. Strip is 800x2400, photos x64..736. */
+var ACC_SPOTS={
+ hat:[72,98,92],antlers:[728,98,92],
+ bow:[32,436,60],glasses:[768,436,60],
+ cane:[32,942,60],gift:[768,942,60],
+ wreath:[32,1448,60],tree:[768,1448,60],
+ snowman:[32,1954,60],scarf:[768,1954,60],
+ ornament:[72,2272,92],bells:[728,2272,92]
+};
+function drawFrameAccessories(ctx){
+  ACCS.forEach(function(a){
+    if(!selectedAccs[a.id])return;
+    var spot=ACC_SPOTS[a.id];
+    if(spot)drawAccessory(ctx,a.id,spot[0],spot[1],spot[2],0);
+  });
+}
 function renderStripTo(ctx,W,H,forExport){
   var f=effColors();
   ctx.fillStyle=f.bg;ctx.fillRect(0,0,W,H);
@@ -1464,18 +1489,7 @@ function renderStripTo(ctx,W,H,forExport){
     }
   }
   drawFiligree(ctx,f,W,py,ph,gap);
-  stickers.forEach(function(st){
-    drawAccessory(ctx,st.type,st.x,st.y,st.s,st.rot);
-    if(!forExport&&st.uid===selUid){
-      ctx.save();
-      ctx.translate(st.x,st.y);ctx.rotate(st.rot||0);
-      ctx.strokeStyle="#C5A059";ctx.lineWidth=5;ctx.setLineDash([16,10]);
-      ctx.strokeRect(-st.s/2-8,-st.s/2-8,st.s+16,st.s+16);
-      ctx.setLineDash([]);ctx.fillStyle="#C5A059";
-      ctx.fillRect(st.s/2-2,st.s/2-2,26,26);
-      ctx.restore();
-    }
-  });
+  drawFrameAccessories(ctx);
   var caption=($("captionInput")&&$("captionInput").value.trim())||"Secret Santa Amboi";
   var dateStr=($("dateInput")&&$("dateInput").value.trim())||"25.12.2026";
   ctx.fillStyle=f.ink;
@@ -1536,12 +1550,11 @@ function drawFilterThumb(ctx,W,H,filterId){
   b.fillStyle="#c1271f";b.fillRect(W*0.42,H*0.68,W*0.32,H*0.2);
   drawAccessory(b,"hat",W*0.58,H*0.3,W*0.42,0);
   if(filterId==="pixel"){
-    var tmp=document.createElement("canvas");tmp.width=24;tmp.height=17;
-    tmp.getContext("2d").drawImage(base,0,0,24,17);
+    var tmp=document.createElement("canvas");tmp.width=16;tmp.height=12;
+    tmp.getContext("2d").drawImage(base,0,0,16,12);
     ctx.imageSmoothingEnabled=false;ctx.drawImage(tmp,0,0,W,H);
   }else{
-    if(filterId==="bw")ctx.filter="grayscale(1) contrast(1.06)";
-    else if(filterId==="warm")ctx.filter="sepia(0.45) saturate(1.35) contrast(1.05)";
+    if(FILTER_CSS[filterId])ctx.filter=FILTER_CSS[filterId];
     ctx.drawImage(base,0,0);
   }
 }
@@ -1554,11 +1567,15 @@ function renderBoothChrome(){
   });
   var ar=$("accRow");ar.innerHTML="";
   ACCS.forEach(function(a){
-    var b=thumbBtn(a.name[lang],false,function(ctx,W,H){
+    var b=thumbBtn(a.name[lang],!!selectedAccs[a.id],function(ctx,W,H){
       ctx.fillStyle="#060f0a";ctx.fillRect(0,0,W,H);
-      drawAccessory(ctx,a.id,W/2,H/2,W*0.88,0);
+      drawAccessory(ctx,a.id,W/2,H/2,W*0.8,0);
     },96,96);
-    b.addEventListener("click",function(){addSticker(a.id);sfxClick();});
+    b.addEventListener("click",function(){
+      if(selectedAccs[a.id])delete selectedAccs[a.id];
+      else selectedAccs[a.id]=true;
+      sfxClick();renderBoothChrome();
+    });
     ar.appendChild(b);
   });
   var pr=$("paperRow");pr.innerHTML="";
@@ -1578,7 +1595,7 @@ function renderBoothChrome(){
   var fl=$("filterRow");fl.innerHTML="";
   FILTERS.forEach(function(x){
     var b=thumbBtn(x.name[lang],x.id===photoFilter,function(ctx,W,H){drawFilterThumb(ctx,W,H,x.id);},120,86);
-    b.addEventListener("click",function(){photoFilter=x.id;sfxClick();renderBoothChrome();});
+    b.addEventListener("click",function(){photoFilter=x.id;sfxClick();applyCamFilter();renderBoothChrome();});
     fl.appendChild(b);
   });
   var fg=$("filigreeRow");fg.innerHTML="";
@@ -1616,139 +1633,36 @@ $("photoActions").addEventListener("click",function(e){
 $("captionInput").addEventListener("input",drawStrip);
 $("dateInput").addEventListener("input",drawStrip);
 
-/* stickers: one instance, two surfaces (strip canvas + camera overlay) */
-var STICKER_SPOTS=[[400,430],[400,960],[400,1490],[400,2020],[185,700],[615,700],[185,1760],[615,1760]];
-function addSticker(type){
-  var spot=STICKER_SPOTS[stickers.length%STICKER_SPOTS.length];
-  var st={uid:++stickerSeq,type:type,x:spot[0],y:spot[1],s:300,rot:0,
-          cx:0.5,cy:0.34,cs:0.34};
-  stickers.push(st);
-  selUid=st.uid;
-  syncCamProps();drawStrip();syncStickerBar();
-}
-function selSticker(){
-  for(var i=0;i<stickers.length;i++)if(stickers[i].uid===selUid)return stickers[i];
-  return null;
-}
-function syncStickerBar(){
-  $("stickerBar").classList.toggle("hidden",!selSticker());
-}
-function syncCamProps(){
-  var layer=$("propLayer");layer.innerHTML="";
-  stickers.forEach(function(st){
-    var cv=document.createElement("canvas");
-    cv.width=240;cv.height=240;cv.className="cam-prop"+(st.uid===selUid?" sel":"");
-    cv.dataset.uid=String(st.uid);
-    drawAccessory(cv.getContext("2d"),st.type,120,120,224,0);
-    cv.style.width=(st.cs*100)+"%";
-    cv.style.left=(st.cx*100)+"%";
-    cv.style.top=(st.cy*100)+"%";
-    cv.style.transform="translate(-50%,-50%) rotate("+(st.rot||0)+"rad)";
-    layer.appendChild(cv);
-  });
-}
-function selectSticker(uid){
-  selUid=uid;syncCamProps();drawStrip();syncStickerBar();
-}
+/* accessories: toggle only. Clear empties the frame. */
 $("clearAccBtn").addEventListener("click",function(){
-  stickers=[];selUid=null;syncCamProps();drawStrip();syncStickerBar();sfxClick();
+  selectedAccs={};sfxClick();renderBoothChrome();
 });
-$("stSmaller").addEventListener("click",function(){scaleSel(0.82);});
-$("stBigger").addEventListener("click",function(){scaleSel(1.22);});
-$("stRotate").addEventListener("click",function(){
-  var st=selSticker();if(!st)return;
-  st.rot=(st.rot||0)+Math.PI/12;syncCamProps();drawStrip();sfxClick();
-});
-$("stDelete").addEventListener("click",function(){
-  if(selUid==null)return;
-  stickers=stickers.filter(function(s){return s.uid!==selUid;});
-  selUid=null;syncCamProps();drawStrip();syncStickerBar();sfxClick();
-});
-function scaleSel(k){
-  var st=selSticker();if(!st)return;
-  st.s=Math.max(90,Math.min(640,st.s*k));
-  st.cs=Math.max(0.1,Math.min(0.8,st.cs*k));
-  syncCamProps();drawStrip();sfxClick();
+/* live filter on the camera preview while shooting; pixel gets a real
+   pixelated preview canvas over the video, the rest are CSS filters.
+   The same FILTER_CSS / pixel pass bakes into strip + downloads. */
+var pixelRaf=null;
+function applyCamFilter(){
+  var v=$("cam"),pv=$("pixelPreview");
+  v.style.filter=FILTER_CSS[photoFilter]||"";
+  var pixelLive=photoFilter==="pixel"&&!!stream;
+  pv.classList.toggle("hidden",!pixelLive);
+  if(pixelLive&&!pixelRaf){
+    var small=document.createElement("canvas");small.width=112;small.height=80;
+    var sctx=small.getContext("2d"),pctx=pv.getContext("2d");
+    var tick=function(){
+      if(photoFilter!=="pixel"||!stream){pixelRaf=null;pv.classList.add("hidden");return;}
+      var sw=v.videoWidth||1120,sh=v.videoHeight||800,target=1120/800,cw,ch,cx0,cy0;
+      if(sw/sh>target){ch=sh;cw=sh*target;cx0=(sw-cw)/2;cy0=0;}
+      else{cw=sw;ch=sw/target;cx0=0;cy0=(sh-ch)/2;}
+      sctx.save();sctx.translate(112,0);sctx.scale(-1,1);
+      sctx.drawImage(v,cx0,cy0,cw,ch,0,0,112,80);sctx.restore();
+      pctx.imageSmoothingEnabled=false;
+      pctx.drawImage(small,0,0,pv.width,pv.height);
+      pixelRaf=requestAnimationFrame(tick);
+    };
+    pixelRaf=requestAnimationFrame(tick);
+  }
 }
-document.addEventListener("keydown",function(e){
-  if(location.hash!=="#/photobooth")return;
-  if((e.key==="Delete"||e.key==="Backspace")&&selUid!=null){
-    var t=e.target;
-    if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
-    stickers=stickers.filter(function(s){return s.uid!==selUid;});
-    selUid=null;syncCamProps();drawStrip();syncStickerBar();
-  }
-});
-/* drag on strip preview */
-(function stripDrag(){
-  var cv=$("stripCanvas"),drag=null;
-  function pos(e){
-    var r=cv.getBoundingClientRect();
-    return {x:(e.clientX-r.left)/r.width*800,y:(e.clientY-r.top)/r.height*2400};
-  }
-  cv.addEventListener("pointerdown",function(e){
-    var p=pos(e);
-    for(var i=stickers.length-1;i>=0;i--){
-      var st=stickers[i];
-      if(Math.abs(p.x-st.x)<=st.s/2+14&&Math.abs(p.y-st.y)<=st.s/2+14){
-        selectSticker(st.uid);
-        drag={uid:st.uid,dx:p.x-st.x,dy:p.y-st.y};
-        cv.setPointerCapture(e.pointerId);
-        e.preventDefault();
-        return;
-      }
-    }
-    selectSticker(null);
-  });
-  cv.addEventListener("pointermove",function(e){
-    if(!drag)return;
-    var st=null;
-    stickers.forEach(function(s){if(s.uid===drag.uid)st=s;});
-    if(!st)return;
-    var p=pos(e);
-    st.x=Math.max(0,Math.min(800,p.x-drag.dx));
-    st.y=Math.max(0,Math.min(2400,p.y-drag.dy));
-    drawStrip();
-  });
-  ["pointerup","pointercancel"].forEach(function(ev){
-    cv.addEventListener(ev,function(){drag=null;});
-  });
-  cv.addEventListener("wheel",function(e){
-    if(!selSticker())return;
-    e.preventDefault();
-    scaleSel(e.deltaY<0?1.08:0.93);
-  },{passive:false});
-})();
-/* drag on camera overlay */
-(function camDrag(){
-  var layer=$("propLayer"),drag=null;
-  layer.addEventListener("pointerdown",function(e){
-    var el=e.target.closest(".cam-prop");if(!el)return;
-    var uid=Number(el.dataset.uid);
-    selectSticker(uid);
-    el=layer.querySelector('[data-uid="'+uid+'"]')||el;
-    var r=$("stage").getBoundingClientRect();
-    var st=selSticker();if(!st)return;
-    drag={uid:uid,dx:e.clientX/r.width-st.cx,dy:e.clientY/r.height-st.cy};
-    el.setPointerCapture(e.pointerId);
-    e.preventDefault();
-  });
-  layer.addEventListener("pointermove",function(e){
-    if(!drag)return;
-    var st=null;
-    stickers.forEach(function(s){if(s.uid===drag.uid)st=s;});
-    if(!st)return;
-    var r=$("stage").getBoundingClientRect();
-    st.cx=Math.max(0,Math.min(1,e.clientX/r.width-drag.dx));
-    st.cy=Math.max(0,Math.min(1,e.clientY/r.height-drag.dy));
-    var el=layer.querySelector('[data-uid="'+drag.uid+'"]');
-    if(el){el.style.left=(st.cx*100)+"%";el.style.top=(st.cy*100)+"%";}
-  });
-  ["pointerup","pointercancel"].forEach(function(ev){
-    layer.addEventListener(ev,function(){drag=null;});
-  });
-})();
-
 function setDots(done,now){
   var dots=$("shotDots").children;
   for(var i=0;i<4;i++)dots[i].className=i<done?"done":(i===now?"now":"");
@@ -1764,7 +1678,6 @@ function setBoothState(state){
   $("takeBtn").disabled=!((state==="live"||state==="results")&&stream&&!shooting);
   var intro=state==="intro",waiting=state==="waiting",nocam=state==="nocam";
   $("stageEmpty").classList.toggle("hidden",!(intro||waiting||nocam));
-  $("propLayer").classList.toggle("hidden",!stream);
   $("startBoothBtn").classList.toggle("hidden",!intro);
   $("uploadBtnIntro").classList.toggle("hidden",waiting);
   $("camBtn").classList.toggle("hidden",!nocam);
@@ -1795,6 +1708,7 @@ function onStream(s){
   var v=$("cam");v.srcObject=s;v.classList.remove("hidden");
   var p=v.play();if(p&&p.catch)p.catch(function(){});
   $("camError").classList.add("hidden");
+  applyCamFilter();
   setBoothState("live");
   showPose(T("4 photos","4 foto"));
   sfxGood();
@@ -1825,6 +1739,7 @@ function stopCamera(){
   var v=$("cam");v.srcObject=null;v.classList.add("hidden");
   $("countOverlay").classList.add("hidden");
   $("poseBar").classList.add("hidden");
+  $("pixelPreview").classList.add("hidden");
 }
 function captureFrame(){
   var v=$("cam"),cv=document.createElement("canvas");
@@ -1837,10 +1752,6 @@ function captureFrame(){
   ctx.translate(cv.width,0);ctx.scale(-1,1);
   ctx.drawImage(v,cx0,cy0,cw,ch,0,0,cv.width,cv.height);
   ctx.restore();
-  /* camera props baked into the photo, exactly as positioned on stage */
-  stickers.forEach(function(st){
-    drawAccessory(ctx,st.type,st.cx*cv.width,st.cy*cv.height,st.cs*cv.width,st.rot);
-  });
   return cv;
 }
 function flashNow(){
